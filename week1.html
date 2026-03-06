@@ -53,11 +53,17 @@
           margin, border, hover, active” gibi konuları göstermek için ideal.
         </p>
 
-        <div class="badges">
-          <span class="badge">HTML Semantik</span>
-          <span class="badge">Flexbox</span>
-          <span class="badge">Tablo</span>
-          <span class="badge">Hover</span>
+        <div class="badgeArea">
+          <div class="badges">
+            <span class="badge" id="badge1">HTML Semantik</span>
+            <span class="badge" id="badge2">Flexbox</span>
+            <span class="badge" id="badge3">Tablo</span>
+            <span class="badge" id="badge4">Hover</span>
+          </div>
+
+          <button class="badgeButton" onclick="changewords()">
+            Change the words
+          </button>
         </div>
       </section>
 
@@ -103,5 +109,30 @@
       </footer>
     </main>
   </div>
+
+  <script>
+    let degistiMi = false;
+
+    function changewords() {
+      const badge1 = document.getElementById("badge1");
+      const badge2 = document.getElementById("badge2");
+      const badge3 = document.getElementById("badge3");
+      const badge4 = document.getElementById("badge4");
+
+      if (degistiMi === false) {
+        badge1.textContent = "CSS Grid";
+        badge2.textContent = "Margin";
+        badge3.textContent = "Padding";
+        badge4.textContent = "Border";
+        degistiMi = true;
+      } else {
+        badge1.textContent = "HTML Semantik";
+        badge2.textContent = "Flexbox";
+        badge3.textContent = "Tablo";
+        badge4.textContent = "Hover";
+        degistiMi = false;
+      }
+    }
+  </script>
 </body>
 </html>
