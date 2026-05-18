@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Caterer Ratings</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    .ratings-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .rating-card {
+      background:
+        radial-gradient(circle at 95% 10%, rgba(255, 213, 107, 0.22), transparent 90px),
+        rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--soft-shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rating-card::after {
+      content: "⭐";
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      font-size: 34px;
+      opacity: 0.16;
+    }
+
+    .rating-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rating-top h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--panda-black);
+      margin-bottom: 5px;
+    }
+
+    .rating-top p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .rating-score {
+      background: #fff8ec;
+      border: 1px solid #f1d08a;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #7a5b00;
+      white-space: nowrap;
+    }
+
+    .comment-box {
+      background: #f7f7f7;
+      border-radius: 20px;
+      padding: 14px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .filter-card {
+      margin-bottom: 20px;
+    }
+
+    .rating-stars {
+      color: #f9a825;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+  </style>
+
+  <script src="public/js/auth-guard.js"></script>
+  <script>
+    requireRole("Caterer");
+  </script>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      🐼 Panda<span>Bites</span>
+    </div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="cart.html">🛒 Cart</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">👨‍🍳 Caterer Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="dashboard/caterer.html">
+            <span class="sidebar-icon">📊</span> Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="caterer-menu-items.html">
+            <span class="sidebar-icon">🍱</span> My Menus
+          </a>
+        </li>
+
+        <li>
+          <a href="caterer-orders.html">
+            <span class="sidebar-icon">📦</span> Orders
+          </a>
+        </li>
+
+        <li>
+          <a href="caterer-ratings.html" class="active">
+            <span class="sidebar-icon">⭐</span> My Ratings
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">⭐ My Customer Ratings</h1>
+        <p class="page-subtitle">
+          View feedback and comments given by customers for your PandaBites menus.
+        </p>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div>
+            <span class="stat-value" id="totalRatings">0</span>
+            <span class="stat-label">Total Ratings</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🍱</div>
+          <div>
+            <span class="stat-value" id="avgFoodRating">0</span>
+            <span class="stat-label">Avg Food Rating</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👨‍🍳</div>
+          <div>
+            <span class="stat-value" id="avgCatererRating">0</span>
+            <span class="stat-label">Avg Caterer Rating</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div>
+            <span class="stat-value" id="commentCount">0</span>
+            <span class="stat-label">Comments</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card filter-card">
+        <h2 class="card-title">🔎 Filter Ratings</h2>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by customer, menu item, comment..."
+          oninput="renderRatings()"
+        />
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">💬 Customer Feedback</h2>
+
+        <div id="ratingsContainer">
+          <div class="empty-box">Loading ratings...</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let currentUser = null;
+    let catererId = null;
+    let ratings = [];
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadCurrentUser();
+      loadRatings();
+    });
+
+    function loadCurrentUser() {
+      const savedUser = localStorage.getItem("currentUser");
+
+      if (!savedUser) {
+        showError("Please login as caterer first.");
+        return;
+      }
+
+      currentUser = JSON.parse(savedUser);
+
+      if (currentUser.roleName !== "Caterer") {
+        showError("This page is only for caterer accounts.");
+        return;
+      }
+
+      catererId =
+        currentUser.catererId ||
+        currentUser.CatererId ||
+        currentUser.id ||
+        currentUser.userId;
+    }
+
+    async function loadRatings() {
+      if (!currentUser) {
+        return;
+      }
+
+      const container = document.getElementById("ratingsContainer");
+
+      try {
+        let response = await fetch(API_BASE_URL + "/Ratings/caterer/" + catererId);
+
+        if (!response.ok) {
+          response = await fetch(API_BASE_URL + "/Ratings");
+        }
+
+        if (!response.ok) {
+          container.innerHTML = `
+            <div class="empty-box">
+              Ratings endpoint could not be loaded. Backend may need a caterer ratings endpoint.
+            </div>
+          `;
+          return;
+        }
+
+        const data = await response.json();
+
+        ratings = Array.isArray(data) ? data : [];
+
+        ratings = ratings.filter(r => {
+          const rCatererId = r.catererId || r.CatererId;
+          return !rCatererId || Number(rCatererId) === Number(catererId);
+        });
+
+        updateStats();
+        renderRatings();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend.
+          </div>
+        `;
+      }
+    }
+
+    function updateStats() {
+      const total = ratings.length;
+
+      const foodAvg = total === 0
+        ? 0
+        : ratings.reduce((sum, r) => sum + Number(r.foodRating || r.FoodRating || 0), 0) / total;
+
+      const catererAvg = total === 0
+        ? 0
+        : ratings.reduce((sum, r) => sum + Number(r.catererRating || r.CatererRating || 0), 0) / total;
+
+      const comments = ratings.filter(r => {
+        const comment = r.comment || r.Comment || "";
+        return comment.trim() !== "";
+      }).length;
+
+      document.getElementById("totalRatings").innerText = total;
+      document.getElementById("avgFoodRating").innerText = foodAvg.toFixed(1);
+      document.getElementById("avgCatererRating").innerText = catererAvg.toFixed(1);
+      document.getElementById("commentCount").innerText = comments;
+    }
+
+    function renderRatings() {
+      const container = document.getElementById("ratingsContainer");
+      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      let filtered = ratings.filter(r => {
+        const combinedText = `
+          ${r.customerName || r.CustomerName || ""}
+          ${r.customerEmail || r.CustomerEmail || ""}
+          ${r.menuItemTitle || r.MenuItemTitle || ""}
+          ${r.comment || r.Comment || ""}
+        `.toLowerCase();
+
+        return combinedText.includes(searchText);
+      });
+
+      if (!filtered || filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No customer ratings found yet.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+
+      filtered.forEach(rating => {
+        const foodRating = Number(rating.foodRating || rating.FoodRating || 0);
+        const catererRating = Number(rating.catererRating || rating.CatererRating || 0);
+
+        const div = document.createElement("div");
+        div.className = "rating-card";
+
+        div.innerHTML = `
+          <div class="rating-top">
+            <div>
+              <h3>${rating.menuItemTitle || rating.MenuItemTitle || "Menu Item"}</h3>
+              <p>
+                <strong>Customer:</strong> ${rating.customerName || rating.CustomerName || "-"}<br />
+                <strong>Email:</strong> ${rating.customerEmail || rating.CustomerEmail || "-"}<br />
+                <strong>Date:</strong> ${formatDate(rating.createdAt || rating.CreatedAt)}
+              </p>
+            </div>
+
+            <div>
+              <div class="rating-score">🍱 Food: ${foodRating}/5</div>
+              <br />
+              <div class="rating-score">👨‍🍳 Caterer: ${catererRating}/5</div>
+            </div>
+          </div>
+
+          <div class="rating-stars">
+            ${createStars(Math.round((foodRating + catererRating) / 2))}
+          </div>
+
+          <div class="comment-box">
+            ${rating.comment || rating.Comment || "No comment written."}
+          </div>
+        `;
+
+        container.appendChild(div);
+      });
+    }
+
+    function createStars(value) {
+      let stars = "";
+
+      for (let i = 1; i <= 5; i++) {
+        stars += i <= value ? "★" : "☆";
+      }
+
+      return stars;
+    }
+
+    function formatDate(dateText) {
+      if (!dateText) {
+        return "-";
+      }
+
+      const date = new Date(dateText);
+
+      if (isNaN(date.getTime())) {
+        return dateText;
+      }
+
+      return date.toLocaleString("tr-TR");
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+  </script>
+
+</body>
+</html>

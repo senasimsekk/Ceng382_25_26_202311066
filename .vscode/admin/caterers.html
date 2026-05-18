@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Caterers</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../public/css/styles.css" />
+
+  <style>
+    .admin-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .admin-filters input,
+    .admin-filters select {
+      width: 220px;
+      margin-bottom: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .approved-pill {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .pending-pill {
+      background: #fff7df;
+      color: #7a5b00;
+    }
+
+    .blocked-pill {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      padding: 7px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .dark-btn {
+      background: var(--panda-black);
+    }
+
+    .dark-btn:hover {
+      background: #333;
+    }
+
+    .approve-btn {
+      background: var(--bamboo-green);
+    }
+
+    .danger-btn {
+      background: #e53935;
+    }
+
+    .danger-btn:hover {
+      background: #b71c1c;
+    }
+
+    .detail-panel {
+      margin-top: 20px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      padding: 16px;
+      border-left: 4px solid var(--bamboo-green);
+    }
+
+    .detail-panel h3 {
+      font-size: 16px;
+      color: var(--bamboo-dark);
+      margin-bottom: 10px;
+    }
+
+    .detail-panel p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .admin-note {
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: var(--radius);
+      background: #fff7df;
+      color: #6a4b00;
+      border-left: 4px solid #f9a825;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .admin-filters input,
+      .admin-filters select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">
+      <svg class="panda-icon" width="36" height="36"
+           viewBox="0 0 64 64" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="34" r="24" fill="white" stroke="#1b1b1b" stroke-width="3"/>
+        <circle cx="13" cy="14" r="9" fill="#1b1b1b"/>
+        <circle cx="51" cy="14" r="9" fill="#1b1b1b"/>
+        <ellipse cx="22" cy="28" rx="7" ry="6" fill="#1b1b1b"/>
+        <ellipse cx="42" cy="28" rx="7" ry="6" fill="#1b1b1b"/>
+        <circle cx="22" cy="28" r="3" fill="white"/>
+        <circle cx="42" cy="28" r="3" fill="white"/>
+        <ellipse cx="32" cy="38" rx="4" ry="3" fill="#1b1b1b"/>
+        <path d="M26 44 Q32 50 38 44"
+              stroke="#1b1b1b" stroke-width="2"
+              fill="none" stroke-linecap="round"/>
+      </svg>
+      PandaBites
+    </div>
+
+    <ul class="navbar-links">
+      <li><a href="../index.html">🏠 Home</a></li>
+      <li><a href="../menu.html">🍜 Menu</a></li>
+      <li><a href="../cart.html">🛒 Cart</a></li>
+      <li><a href="../login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">🛡️ Admin Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="../dashboard/admin.html">
+            <span class="sidebar-icon">📊</span> Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="logs.html">
+            <span class="sidebar-icon">🗒️</span> Logs
+          </a>
+        </li>
+
+        <li>
+          <a href="users.html">
+            <span class="sidebar-icon">👥</span> Users
+          </a>
+        </li>
+
+        <li>
+          <a href="caterers.html" class="active">
+            <span class="sidebar-icon">🏪</span> Caterers
+          </a>
+        </li>
+
+        <li>
+          <a href="../orders.html">
+            <span class="sidebar-icon">📦</span> Orders
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">🏪 Caterer Management</h1>
+        <p class="page-subtitle">
+          Inspect caterers, approval status, ratings, revenue simulation, and menu activity.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏪</div>
+          <div>
+            <span class="stat-value" id="totalCaterers">5</span>
+            <span class="stat-label">Total Caterers</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div>
+            <span class="stat-value" id="approvedCaterers">3</span>
+            <span class="stat-label">Approved</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div>
+            <span class="stat-value" id="pendingCaterers">1</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div>
+            <span class="stat-value">4.6</span>
+            <span class="stat-label">Avg Caterer Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2 class="card-title">📋 Caterers Table</h2>
+
+        <div class="admin-filters">
+          <input
+            type="text"
+            id="catererSearch"
+            placeholder="🔍 Search caterers..."
+            oninput="filterCaterers()"
+          />
+
+          <select id="statusFilter" onchange="filterCaterers()">
+            <option value="all">All Statuses</option>
+            <option value="approved">Approved</option>
+            <option value="pending">Pending</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table id="caterersTable">
+            <thead>
+              <tr>
+                <th>Caterer ID</th>
+                <th>Name</th>
+                <th>Restaurant</th>
+                <th>Menu Items</th>
+                <th>Orders</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr data-status="approved">
+                <td>C001</td>
+                <td>Merve Catering</td>
+                <td>Panda Kitchen</td>
+                <td>12</td>
+                <td>48</td>
+                <td>4.8</td>
+                <td><span class="status-pill approved-pill">Approved</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="small-btn dark-btn" onclick="showCatererDetail('C001', 'Merve Catering', 'Panda Kitchen', '12', '48', '4.8', 'Approved')">Details</button>
+                    <button class="small-btn danger-btn" onclick="blockCaterer(this)">Block</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="approved">
+                <td>C002</td>
+                <td>Ali Food Service</td>
+                <td>Bamboo Bites</td>
+                <td>9</td>
+                <td>36</td>
+                <td>4.6</td>
+                <td><span class="status-pill approved-pill">Approved</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="small-btn dark-btn" onclick="showCatererDetail('C002', 'Ali Food Service', 'Bamboo Bites', '9', '36', '4.6', 'Approved')">Details</button>
+                    <button class="small-btn danger-btn" onclick="blockCaterer(this)">Block</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="pending">
+                <td>C003</td>
+                <td>Sakura Catering</td>
+                <td>Mochi Garden</td>
+                <td>4</td>
+                <td>8</td>
+                <td>4.4</td>
+                <td><span class="status-pill pending-pill">Pending</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="small-btn dark-btn" onclick="showCatererDetail('C003', 'Sakura Catering', 'Mochi Garden', '4', '8', '4.4', 'Pending')">Details</button>
+                    <button class="small-btn approve-btn" onclick="approveCaterer(this)">Approve</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="approved">
+                <td>C004</td>
+                <td>Healthy Catering Co.</td>
+                <td>Green Leaf</td>
+                <td>7</td>
+                <td>21</td>
+                <td>4.7</td>
+                <td><span class="status-pill approved-pill">Approved</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="small-btn dark-btn" onclick="showCatererDetail('C004', 'Healthy Catering Co.', 'Green Leaf', '7', '21', '4.7', 'Approved')">Details</button>
+                    <button class="small-btn danger-btn" onclick="blockCaterer(this)">Block</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="blocked">
+                <td>C005</td>
+                <td>Old Catering</td>
+                <td>Old Kitchen</td>
+                <td>3</td>
+                <td>6</td>
+                <td>3.2</td>
+                <td><span class="status-pill blocked-pill">Blocked</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="small-btn dark-btn" onclick="showCatererDetail('C005', 'Old Catering', 'Old Kitchen', '3', '6', '3.2', 'Blocked')">Details</button>
+                    <button class="small-btn approve-btn" onclick="approveCaterer(this)">Approve</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button type="button">← Prev</button>
+          <span class="page-info">Page 1 of 4</span>
+          <button type="button">Next →</button>
+        </div>
+
+        <div class="detail-panel" id="catererDetailPanel">
+          <h3>🔍 Caterer Detail</h3>
+          <p>Select a caterer and click <strong>Details</strong> to inspect caterer information.</p>
+        </div>
+
+        <div class="admin-note">
+          In the real backend, approving/blocking caterers should update database status and create an ADMIN_ACTION log.
+          Caterer rating should be calculated dynamically from completed orders.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="../privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    function filterCaterers() {
+      const searchValue = document.getElementById("catererSearch").value.toLowerCase();
+      const statusValue = document.getElementById("statusFilter").value;
+      const rows = document.querySelectorAll("#caterersTable tbody tr");
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const status = row.getAttribute("data-status");
+
+        const matchesSearch = text.includes(searchValue);
+        const matchesStatus = statusValue === "all" || status === statusValue;
+
+        row.style.display = matchesSearch && matchesStatus ? "" : "none";
+      });
+    }
+
+    function showCatererDetail(id, name, restaurant, menuItems, orders, rating, status) {
+      const panel = document.getElementById("catererDetailPanel");
+
+      panel.innerHTML = `
+        <h3>🔍 Caterer Detail - ${id}</h3>
+        <p>
+          <strong>Caterer Name:</strong> ${name}<br />
+          <strong>Restaurant:</strong> ${restaurant}<br />
+          <strong>Menu Items:</strong> ${menuItems}<br />
+          <strong>Total Orders:</strong> ${orders}<br />
+          <strong>Average Rating:</strong> ${rating}<br />
+          <strong>Status:</strong> ${status}
+        </p>
+      `;
+    }
+
+    function approveCaterer(button) {
+      const row = button.closest("tr");
+      const statusCell = row.children[6];
+
+      row.setAttribute("data-status", "approved");
+      statusCell.innerHTML = '<span class="status-pill approved-pill">Approved</span>';
+
+      button.innerText = "Block";
+      button.classList.remove("approve-btn");
+      button.classList.add("danger-btn");
+      button.setAttribute("onclick", "blockCaterer(this)");
+
+      updateStats();
+    }
+
+    function blockCaterer(button) {
+      const row = button.closest("tr");
+      const statusCell = row.children[6];
+
+      row.setAttribute("data-status", "blocked");
+      statusCell.innerHTML = '<span class="status-pill blocked-pill">Blocked</span>';
+
+      button.innerText = "Approve";
+      button.classList.remove("danger-btn");
+      button.classList.add("approve-btn");
+      button.setAttribute("onclick", "approveCaterer(this)");
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const rows = document.querySelectorAll("#caterersTable tbody tr");
+
+      let total = rows.length;
+      let approved = 0;
+      let pending = 0;
+
+      rows.forEach(row => {
+        if (row.getAttribute("data-status") === "approved") approved++;
+        if (row.getAttribute("data-status") === "pending") pending++;
+      });
+
+      document.getElementById("totalCaterers").innerText = total;
+      document.getElementById("approvedCaterers").innerText = approved;
+      document.getElementById("pendingCaterers").innerText = pending;
+    }
+
+    updateStats();
+  </script>
+
+</body>
+</html>

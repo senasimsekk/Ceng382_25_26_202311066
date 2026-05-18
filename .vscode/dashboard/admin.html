@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Admin Dashboard</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../public/css/styles.css" />
+
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .user-card,
+    .log-card,
+    .summary-card {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .user-card h3,
+    .log-card h3,
+    .summary-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .user-card p,
+    .log-card p,
+    .summary-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-top: 6px;
+    }
+
+    .role-pill {
+      background: #f7f7f7;
+      color: #444;
+      border: 1px solid var(--mid-gray);
+    }
+
+    .success-pill {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .error-pill {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .waiting-pill {
+      background: #fff7df;
+      color: #7a5b00;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .quick-action {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .quick-action:hover {
+      transform: translateY(-3px);
+    }
+
+    .quick-action span {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .quick-action strong {
+      color: var(--panda-black);
+      font-size: 14px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script src="../public/js/auth-guard.js"></script>
+  <script>
+    requireRole("Admin");
+  </script>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="../index.html">🏠 Home</a></li>
+      <li><a href="../menu.html">🍜 Menu</a></li>
+      <li><a href="../map.html">📍 Nearby</a></li>
+      <li><a href="../cart.html">🛒 Cart</a></li>
+      <li><a href="../login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">🛡️ Admin Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="admin.html" class="active">
+            <span class="sidebar-icon">📊</span> Admin Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="../admin/users.html">
+            <span class="sidebar-icon">👥</span> Users
+          </a>
+        </li>
+
+        <li>
+          <a href="../admin/logs.html">
+            <span class="sidebar-icon">🗒️</span> System Logs
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">📊 Admin Dashboard</h1>
+        <p class="page-subtitle" id="welcomeText">
+          Welcome back to the admin panel.
+        </p>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div>
+            <span class="stat-value" id="totalUsers">0</span>
+            <span class="stat-label">Total Users</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🎍</div>
+          <div>
+            <span class="stat-value" id="customersCount">0</span>
+            <span class="stat-label">Customers</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👨‍🍳</div>
+          <div>
+            <span class="stat-value" id="caterersCount">0</span>
+            <span class="stat-label">Caterers</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🗒️</div>
+          <div>
+            <span class="stat-value" id="logsCount">0</span>
+            <span class="stat-label">System Logs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <a class="quick-action" href="../admin/users.html">
+          <span>👥</span>
+          <strong>Manage Users</strong>
+        </a>
+
+        <a class="quick-action" href="../admin/logs.html">
+          <span>🗒️</span>
+          <strong>View Logs</strong>
+        </a>
+
+        <a class="quick-action" href="../menu.html">
+          <span>🍜</span>
+          <strong>Public Menu</strong>
+        </a>
+
+        <a class="quick-action" href="../login.html">
+          <span>🔐</span>
+          <strong>Switch Account</strong>
+        </a>
+      </div>
+
+      <div class="dashboard-layout">
+
+        <section class="card">
+          <h2 class="card-title">👥 Recent Users</h2>
+
+          <div id="recentUsersContainer">
+            <div class="empty-box">Loading users...</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">👨‍🍳 Caterer Summary</h2>
+
+          <div id="catererSummaryContainer">
+            <div class="empty-box">Loading summary...</div>
+          </div>
+
+          <br />
+
+          <h2 class="card-title">🗒️ Recent Logs</h2>
+
+          <div id="recentLogsContainer">
+            <div class="empty-box">Loading logs...</div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="../privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let currentUser = null;
+    let users = [];
+    let logs = [];
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadCurrentUser();
+      loadDashboardData();
+    });
+
+    function loadCurrentUser() {
+      const savedUser = localStorage.getItem("currentUser");
+
+      if (!savedUser) {
+        showError("Please login as admin first.");
+        return;
+      }
+
+      currentUser = JSON.parse(savedUser);
+
+      if (currentUser.roleName !== "Admin") {
+        showError("This dashboard is only for admin accounts.");
+        return;
+      }
+
+      document.getElementById("welcomeText").innerText =
+        "Welcome back, " + currentUser.fullName + ".";
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    async function loadDashboardData() {
+      if (!currentUser || currentUser.roleName !== "Admin") {
+        return;
+      }
+
+      await loadUsers();
+      await loadLogs();
+
+      updateStats();
+      renderRecentUsers();
+      renderCatererSummary();
+      renderRecentLogs();
+    }
+
+    async function loadUsers() {
+      try {
+        const response = await fetch(API_BASE_URL + "/Users");
+
+        if (!response.ok) {
+          showError("Users could not be loaded.");
+          return;
+        }
+
+        users = await response.json();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend for users.");
+      }
+    }
+
+    async function loadLogs() {
+      try {
+        const response = await fetch(API_BASE_URL + "/Logs");
+
+        if (!response.ok) {
+          logs = [];
+          return;
+        }
+
+        logs = await response.json();
+
+      } catch (error) {
+        console.error(error);
+        logs = [];
+      }
+    }
+
+    function updateStats() {
+      const customers = users.filter(u => u.roleName === "User").length;
+      const caterers = users.filter(u => u.roleName === "Caterer").length;
+
+      document.getElementById("totalUsers").innerText = users.length;
+      document.getElementById("customersCount").innerText = customers;
+      document.getElementById("caterersCount").innerText = caterers;
+      document.getElementById("logsCount").innerText = logs.length;
+    }
+
+    function renderRecentUsers() {
+      const container = document.getElementById("recentUsersContainer");
+
+      if (!users || users.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No users found.
+          </div>
+        `;
+        return;
+      }
+
+      const recent = users.slice(-5).reverse();
+
+      container.innerHTML = "";
+
+      recent.forEach(user => {
+        const div = document.createElement("div");
+        div.className = "user-card";
+
+        div.innerHTML = `
+          <h3>${user.fullName}</h3>
+          <p>
+            Email: ${user.email}<br />
+            City: ${user.city || "-"}<br />
+            Account: ${user.isActive ? "Active" : "Passive"}
+          </p>
+          <span class="pill role-pill">${user.roleName}</span>
+        `;
+
+        container.appendChild(div);
+      });
+    }
+
+    function renderCatererSummary() {
+      const container = document.getElementById("catererSummaryContainer");
+      const caterers = users.filter(u => u.roleName === "Caterer");
+
+      if (caterers.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No caterer accounts found.
+          </div>
+        `;
+        return;
+      }
+
+      const approved = caterers.filter(c => c.isApproved).length;
+      const waiting = caterers.filter(c => !c.isApproved).length;
+      const blocked = caterers.filter(c => c.isBlocked).length;
+
+      container.innerHTML = `
+        <div class="summary-card">
+          <h3>Caterer Approval Status</h3>
+          <p>
+            Total Caterers: ${caterers.length}<br />
+            Approved: ${approved}<br />
+            Waiting Approval: ${waiting}<br />
+            Blocked: ${blocked}
+          </p>
+          <span class="pill success-pill">Approved: ${approved}</span>
+          <span class="pill waiting-pill">Waiting: ${waiting}</span>
+          <span class="pill error-pill">Blocked: ${blocked}</span>
+        </div>
+      `;
+    }
+
+    function renderRecentLogs() {
+      const container = document.getElementById("recentLogsContainer");
+
+      if (!logs || logs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No logs found.
+          </div>
+        `;
+        return;
+      }
+
+      const recent = logs.slice(0, 5);
+
+      container.innerHTML = "";
+
+      recent.forEach(log => {
+        const div = document.createElement("div");
+        div.className = "log-card";
+
+        div.innerHTML = `
+          <h3>${log.logType}</h3>
+          <p>
+            ${log.message}<br />
+            User: ${log.userEmail || "-"}<br />
+            Date: ${formatDate(log.createdAt)}
+          </p>
+          <span class="pill ${log.level === "Error" ? "error-pill" : "success-pill"}">
+            ${log.level}
+          </span>
+        `;
+
+        container.appendChild(div);
+      });
+    }
+
+    function formatDate(dateText) {
+      const date = new Date(dateText);
+
+      if (isNaN(date.getTime())) {
+        return dateText;
+      }
+
+      return date.toLocaleString();
+    }
+  </script>
+
+</body>
+</html>

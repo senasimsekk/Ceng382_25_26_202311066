@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Menu</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    .toolbar {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      box-shadow: var(--soft-shadow);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.5fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--panda-black);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .food-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .food-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .food-card::after {
+      content: "🥢";
+      position: absolute;
+      right: 14px;
+      top: 132px;
+      font-size: 34px;
+      opacity: 0.22;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .food-image {
+      height: 190px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 213, 107, 0.45), transparent 34%),
+        linear-gradient(135deg, #fff8ec, #f0faea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 46px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .food-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.3s ease;
+    }
+
+    .food-card:hover .food-image img {
+      transform: scale(1.06);
+    }
+
+    .image-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      background: rgba(24, 24, 24, 0.82);
+      color: white;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .food-content {
+      padding: 17px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-content h3 {
+      font-size: 18px;
+      margin-bottom: 7px;
+      color: var(--panda-black);
+      line-height: 1.25;
+    }
+
+    .food-content p {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #fff3cd, #ffe8a3);
+      color: #7a4b00;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .restaurant-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #eef8e9;
+      color: var(--bamboo-dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--bamboo-dark);
+    }
+
+    .small-btn {
+      width: auto;
+      padding: 9px 13px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--sakura-pink), var(--sakura-dark));
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pagination button {
+      width: auto;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .pagination-info {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 28px;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      border: none;
+      background: #f7f7f7;
+      color: #333;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .modal-image {
+      height: 250px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 213, 107, 0.45), transparent 34%),
+        linear-gradient(135deg, #fff8ec, #f0faea);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .option-box {
+      background: #f7f7f7;
+      border-radius: 20px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .option-box h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--panda-black);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+      margin: 8px 0;
+    }
+
+    .option-row input {
+      width: auto;
+      margin-bottom: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-row input {
+      width: 80px;
+      padding: 8px;
+      margin-bottom: 0;
+    }
+
+    .modal-total {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--bamboo-dark);
+    }
+
+    @media (max-width: 850px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      🐼 Panda<span>Bites</span>
+    </div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html" class="active">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="cart.html" class="cartNavLink">🛒 Cart (0)</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">🎍 PandaBites</div>
+
+      <ul class="menu">
+        <li>
+          <a href="dashboard/user.html">
+            <span class="sidebar-icon">📊</span> User Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="menu.html" class="active">
+            <span class="sidebar-icon">🍱</span> Browse Menu
+          </a>
+        </li>
+
+        <li>
+          <a href="map.html">
+            <span class="sidebar-icon">📍</span> Nearby Restaurants
+          </a>
+        </li>
+
+        <li>
+          <a href="cart.html" class="cartNavLink">
+            🛒 Cart (0)
+          </a>
+        </li>
+
+        <li>
+          <a href="orders.html">
+            <span class="sidebar-icon">📦</span> Orders
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">🍜 Asian Menu Packages</h1>
+        <p class="page-subtitle">
+          Browse PandaBites catering packages, customize extras, and add them to your cart.
+        </p>
+      </div>
+
+      <div class="success-box" id="successBox"></div>
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🍱</div>
+          <div>
+            <span class="stat-value" id="totalItems">0</span>
+            <span class="stat-label">Total Items</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👨‍🍳</div>
+          <div>
+            <span class="stat-value" id="restaurantCount">0</span>
+            <span class="stat-label">Caterers</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔍</div>
+          <div>
+            <span class="stat-value" id="filteredCount">0</span>
+            <span class="stat-label">Filtered</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🛒</div>
+          <div>
+            <span class="stat-value" id="cartCount">0</span>
+            <span class="stat-label">Cart Items</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="toolbar">
+        <div>
+          <label for="searchInput">Search</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by menu, caterer, description..."
+            oninput="applyFilters()"
+          />
+        </div>
+
+        <div>
+          <label for="menuTypeFilter">Menu Type</label>
+          <select id="menuTypeFilter" onchange="applyFilters()">
+            <option value="All">All Types</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Daily">Daily</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="priceFilter">Price</label>
+          <select id="priceFilter" onchange="applyFilters()">
+            <option value="All">All Prices</option>
+            <option value="0-500">0 - 500 TL</option>
+            <option value="500-1000">500 - 1000 TL</option>
+            <option value="1000-99999">1000 TL+</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pageSizeSelect">Page Size</label>
+          <select id="pageSizeSelect" onchange="changePageSize()">
+            <option value="4">4</option>
+            <option value="8" selected>8</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">🐼 Available PandaBites Menus</h2>
+
+        <div id="menuContainer">
+          <div class="empty-box">Loading menu...</div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-info" id="paginationInfo">
+            Page 1
+          </div>
+
+          <div class="pagination-buttons">
+            <button onclick="previousPage()">Previous</button>
+            <button onclick="nextPage()">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeMenuDetails()">X</button>
+
+      <div class="modal-image" id="modalImage">🍱</div>
+
+      <span class="type-pill" id="modalType">Menu</span>
+
+      <h2 id="modalTitle">Menu Title</h2>
+
+      <p id="modalDescription"></p>
+
+      <p>
+        <strong>Restaurant:</strong>
+        <span id="modalRestaurant"></span>
+      </p>
+
+      <div class="option-box">
+        <h4>➕ Add Options</h4>
+        <div id="addOptionsBox"></div>
+      </div>
+
+      <div class="option-box">
+        <h4>➖ Remove Options</h4>
+        <div id="removeOptionsBox"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="qty-row">
+          <label for="modalQty">Qty</label>
+          <input type="number" id="modalQty" min="1" value="1" onchange="updateModalTotal()" />
+        </div>
+
+        <div class="modal-total" id="modalTotal">
+          0.00 TL
+        </div>
+
+        <button onclick="addSelectedToCart()">
+          🛒 Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+    const BACKEND_BASE_URL = "http://localhost:5252";
+
+    let allItems = [];
+    let filteredItems = [];
+    let currentPage = 1;
+    let pageSize = 8;
+    let selectedItem = null;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadMenuItems();
+      updateCartCount();
+    });
+
+    async function loadMenuItems() {
+      const container = document.getElementById("menuContainer");
+
+      try {
+        const response = await fetch(API_BASE_URL + "/MenuItems");
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          container.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        allItems = await response.json();
+        filteredItems = allItems;
+
+        updateStats();
+        renderMenu();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend. Make sure backend is running on http://localhost:5252
+          </div>
+        `;
+      }
+    }
+
+    function getImageUrl(item) {
+      const imagePath = item.imagePath || item.imageUrl || item.photoUrl || "";
+
+      if (!imagePath) {
+        return "";
+      }
+
+      if (imagePath.startsWith("http")) {
+        return imagePath;
+      }
+
+      if (imagePath.startsWith("/")) {
+        return BACKEND_BASE_URL + imagePath;
+      }
+
+      return BACKEND_BASE_URL + "/" + imagePath;
+    }
+
+    function applyFilters() {
+      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
+      const priceValue = document.getElementById("priceFilter").value;
+      const menuTypeValue = document.getElementById("menuTypeFilter").value;
+
+      filteredItems = allItems.filter(item => {
+        const menuType = item.menuType || item.category || "";
+
+        const combinedText = `
+          ${item.title || ""}
+          ${item.name || ""}
+          ${item.description || ""}
+          ${item.restaurantName || ""}
+          ${item.category || ""}
+          ${item.menuType || ""}
+        `.toLowerCase();
+
+        const price = Number(item.price || 0);
+
+        let matchesPrice = true;
+
+        if (priceValue !== "All") {
+          const parts = priceValue.split("-");
+          const min = Number(parts[0]);
+          const max = Number(parts[1]);
+
+          matchesPrice = price >= min && price < max;
+        }
+
+        const matchesType = menuTypeValue === "All" || menuType === menuTypeValue;
+        const matchesSearch = combinedText.includes(searchText);
+
+        return matchesSearch && matchesPrice && matchesType;
+      });
+
+      currentPage = 1;
+      updateStats();
+      renderMenu();
+    }
+
+    function changePageSize() {
+      pageSize = Number(document.getElementById("pageSizeSelect").value);
+      currentPage = 1;
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+
+      if (!filteredItems || filteredItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No menu items found.
+          </div>
+        `;
+        updatePaginationInfo();
+        return;
+      }
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = startIndex + pageSize;
+      const pageItems = filteredItems.slice(startIndex, endIndex);
+
+      let cards = "";
+
+      pageItems.forEach(item => {
+        const title = item.title || item.name || "Menu Item";
+        const imageUrl = getImageUrl(item);
+        const price = Number(item.price || 0);
+        const menuType = item.menuType || item.category || "Menu";
+
+        cards += `
+          <div class="food-card" onclick="openMenuDetails(${item.id})">
+            <div class="food-image">
+              ${imageUrl
+                ? `<img src="${imageUrl}" alt="${title}" onerror="this.style.display='none'; this.parentElement.innerHTML='🍱';" />`
+                : `🍱`}
+              <span class="image-badge">🐼 Panda Pick</span>
+            </div>
+
+            <div class="food-content">
+              <span class="type-pill">🍜 ${menuType}</span>
+
+              <h3>${title}</h3>
+
+              <span class="restaurant-pill">
+                👨‍🍳 ${item.restaurantName || "Unknown Caterer"}
+              </span>
+
+              <p>
+                ${item.description || "No description"}
+              </p>
+
+              <div class="price-row">
+                <span class="price">${price.toFixed(2)} TL</span>
+
+                <button class="small-btn" onclick="event.stopPropagation(); openMenuDetails(${item.id})">
+                  Customize
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="menu-grid">
+          ${cards}
+        </div>
+      `;
+
+      updatePaginationInfo();
+    }
+
+    function openMenuDetails(itemId) {
+      selectedItem = allItems.find(x => x.id === itemId);
+
+      if (!selectedItem) {
+        showError("Menu item not found.");
+        return;
+      }
+
+      const title = selectedItem.title || selectedItem.name || "Menu Item";
+      const imageUrl = getImageUrl(selectedItem);
+      const menuType = selectedItem.menuType || selectedItem.category || "Menu";
+
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalType").innerText = "🍜 " + menuType;
+      document.getElementById("modalDescription").innerText = selectedItem.description || "No description";
+      document.getElementById("modalRestaurant").innerText = selectedItem.restaurantName || "Unknown";
+      document.getElementById("modalQty").value = 1;
+
+      document.getElementById("modalImage").innerHTML = imageUrl
+        ? `<img src="${imageUrl}" alt="${title}" onerror="this.style.display='none'; this.parentElement.innerHTML='🍱';" />`
+        : "🍱";
+
+      renderModalOptions();
+      updateModalTotal();
+
+      document.getElementById("detailModal").style.display = "flex";
+    }
+
+    function closeMenuDetails() {
+      document.getElementById("detailModal").style.display = "none";
+      selectedItem = null;
+    }
+
+    function renderModalOptions() {
+      const addBox = document.getElementById("addOptionsBox");
+      const removeBox = document.getElementById("removeOptionsBox");
+
+      const options = selectedItem.customizationOptions || selectedItem.CustomizationOptions || [];
+
+      const addOptions = options.filter(o => o.optionType === "Add");
+      const removeOptions = options.filter(o => o.optionType === "Remove");
+
+      if (addOptions.length === 0) {
+        addBox.innerHTML = `<p>No add options.</p>`;
+      } else {
+        addBox.innerHTML = addOptions.map(option => {
+          return `
+            <label class="option-row">
+              <input
+                type="checkbox"
+                class="option-checkbox"
+                data-id="${option.id}"
+                data-name="${option.name}"
+                data-type="${option.optionType}"
+                data-price="${Number(option.extraPrice || 0)}"
+                onchange="updateModalTotal()"
+              />
+              ${option.name} (+${Number(option.extraPrice || 0).toFixed(2)} TL)
+            </label>
+          `;
+        }).join("");
+      }
+
+      if (removeOptions.length === 0) {
+        removeBox.innerHTML = `<p>No remove options.</p>`;
+      } else {
+        removeBox.innerHTML = removeOptions.map(option => {
+          return `
+            <label class="option-row">
+              <input
+                type="checkbox"
+                class="option-checkbox"
+                data-id="${option.id}"
+                data-name="${option.name}"
+                data-type="${option.optionType}"
+                data-price="0"
+                onchange="updateModalTotal()"
+              />
+              ${option.name}
+            </label>
+          `;
+        }).join("");
+      }
+    }
+
+    function getSelectedOptions() {
+      const checkboxes = document.querySelectorAll(".option-checkbox:checked");
+      const selectedOptions = [];
+
+      checkboxes.forEach(cb => {
+        selectedOptions.push({
+          id: Number(cb.dataset.id),
+          name: cb.dataset.name,
+          optionType: cb.dataset.type,
+          extraPrice: Number(cb.dataset.price || 0)
+        });
+      });
+
+      return selectedOptions;
+    }
+
+    function calculateSelectedUnitPrice() {
+      if (!selectedItem) {
+        return 0;
+      }
+
+      const basePrice = Number(selectedItem.price || 0);
+      const selectedOptions = getSelectedOptions();
+
+      let extraTotal = 0;
+
+      selectedOptions.forEach(option => {
+        if (option.optionType === "Add") {
+          extraTotal += Number(option.extraPrice || 0);
+        }
+      });
+
+      return basePrice + extraTotal;
+    }
+
+    function updateModalTotal() {
+      if (!selectedItem) {
+        return;
+      }
+
+      const quantity = Number(document.getElementById("modalQty").value || 1);
+      const unitPrice = calculateSelectedUnitPrice();
+      const total = unitPrice * quantity;
+
+      document.getElementById("modalTotal").innerText =
+        total.toFixed(2) + " TL";
+    }
+
+    function addSelectedToCart() {
+      if (!selectedItem) {
+        showError("Menu item not selected.");
+        return;
+      }
+
+      const quantity = Number(document.getElementById("modalQty").value || 1);
+
+      if (quantity <= 0) {
+        showError("Quantity must be greater than zero.");
+        return;
+      }
+
+      const selectedOptions = getSelectedOptions();
+      const unitPrice = calculateSelectedUnitPrice();
+
+      let selectedOptionsText = "";
+
+      if (selectedOptions.length > 0) {
+        selectedOptionsText = selectedOptions
+          .map(o => {
+            if (o.optionType === "Add") {
+              return o.name + " (+" + Number(o.extraPrice || 0).toFixed(2) + " TL)";
+            }
+
+            return o.name;
+          })
+          .join(", ");
+      }
+
+      let cart = localStorage.getItem("cart");
+
+      if (!cart) {
+        cart = [];
+      } else {
+        cart = JSON.parse(cart);
+      }
+
+      const cartItem = {
+        id: Date.now(),
+        menuItemId: selectedItem.id,
+        title: selectedItem.title || selectedItem.name,
+        price: unitPrice,
+        basePrice: Number(selectedItem.price || 0),
+        quantity: quantity,
+        catererId: selectedItem.catererId,
+        restaurantName: selectedItem.restaurantName || "",
+        selectedOptionsText: selectedOptionsText,
+        selectedOptions: selectedOptions
+      };
+
+      cart.push(cartItem);
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      showSuccess("Menu package added to cart.");
+      updateCartCount();
+      closeMenuDetails();
+    }
+
+    function previousPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderMenu();
+      }
+    }
+
+    function nextPage() {
+      const totalPages = Math.ceil(filteredItems.length / pageSize);
+
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderMenu();
+      }
+    }
+
+    function updatePaginationInfo() {
+      const totalPages = Math.ceil(filteredItems.length / pageSize) || 1;
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const start = filteredItems.length === 0
+        ? 0
+        : (currentPage - 1) * pageSize + 1;
+
+      const end = Math.min(currentPage * pageSize, filteredItems.length);
+
+      document.getElementById("paginationInfo").innerText =
+        "Showing " + start + " - " + end + " of " + filteredItems.length +
+        " | Page " + currentPage + " of " + totalPages;
+    }
+
+    function updateStats() {
+      const restaurantIds = new Set(
+        allItems.map(i => i.catererId).filter(x => x !== undefined && x !== null)
+      );
+
+      document.getElementById("totalItems").innerText = allItems.length;
+      document.getElementById("restaurantCount").innerText = restaurantIds.size;
+      document.getElementById("filteredCount").innerText = filteredItems.length;
+    }
+
+    function updateCartCount() {
+      let cart = localStorage.getItem("cart");
+
+      let count = 0;
+
+      if (cart) {
+        cart = JSON.parse(cart);
+
+        count = cart.reduce(function (sum, item) {
+          return sum + Number(item.quantity || 1);
+        }, 0);
+      }
+
+      const cartCountBox = document.getElementById("cartCount");
+      const cartNavLinks = document.querySelectorAll(".cartNavLink");
+
+      if (cartCountBox) {
+        cartCountBox.innerText = count;
+      }
+
+      cartNavLinks.forEach(function (link) {
+        link.innerText = "🛒 Cart (" + count + ")";
+      });
+    }
+
+    function showSuccess(message) {
+      const successBox = document.getElementById("successBox");
+      const errorBox = document.getElementById("errorBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+
+      setTimeout(function () {
+        successBox.style.display = "none";
+      }, 1600);
+    }
+
+    function showError(message) {
+      const successBox = document.getElementById("successBox");
+      const errorBox = document.getElementById("errorBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+  </script>
+
+</body>
+</html>

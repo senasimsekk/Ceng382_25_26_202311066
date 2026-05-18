@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Ratings</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    .rating-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .order-select-box {
+      padding: 13px;
+      background: #f4f9f1;
+      color: var(--bamboo-dark);
+      border-left: 4px solid var(--bamboo-green);
+      border-radius: var(--radius);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .rating-card {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .rating-card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .rating-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .stars {
+      color: #f9a825;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .rating-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rating-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script src="public/js/auth-guard.js"></script>
+<script>
+  requireRole("User");
+</script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="cart.html">🛒 Cart</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">🎍 User Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="dashboard/user.html">
+            <span class="sidebar-icon">📊</span> Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="orders.html">
+            <span class="sidebar-icon">📦</span> My Orders
+          </a>
+        </li>
+
+        <li>
+          <a href="menu.html">
+            <span class="sidebar-icon">🍱</span> Browse Menu
+          </a>
+        </li>
+
+        <li>
+          <a href="map.html">
+            <span class="sidebar-icon">📍</span> Nearby Restaurants
+          </a>
+        </li>
+
+        <li>
+          <a href="cart.html">
+            <span class="sidebar-icon">🛒</span> Cart
+          </a>
+        </li>
+
+        <li>
+          <a href="ratings.html" class="active">
+            <span class="sidebar-icon">⭐</span> My Ratings
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">⭐ Ratings & Comments</h1>
+        <p class="page-subtitle">
+          Rate completed orders and view your previous feedback.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div>
+            <span class="stat-value" id="totalRatings">0</span>
+            <span class="stat-label">My Ratings</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div>
+            <span class="stat-value" id="completedOrders">0</span>
+            <span class="stat-label">Completed Orders</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🍱</div>
+          <div>
+            <span class="stat-value" id="avgFoodRating">0</span>
+            <span class="stat-label">Avg Food Rating</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👨‍🍳</div>
+          <div>
+            <span class="stat-value" id="avgCatererRating">0</span>
+            <span class="stat-label">Avg Caterer Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rating-layout">
+
+        <!-- LEFT: CREATE RATING -->
+        <section class="card">
+          <h2 class="card-title">✍️ Add Rating</h2>
+
+          <div class="order-select-box">
+            Only completed orders can be rated. First select an order, then select a menu item from that order.
+          </div>
+
+          <div class="error-box" id="errorBox"></div>
+          <div class="success-box" id="successBox"></div>
+
+          <form onsubmit="createRating(event)">
+
+            <label for="orderSelect">Completed Order</label>
+            <select id="orderSelect" onchange="fillMenuItemSelect()" required>
+              <option value="">Select completed order</option>
+            </select>
+
+            <label for="menuItemSelect">Menu Item</label>
+            <select id="menuItemSelect" required>
+              <option value="">Select menu item</option>
+            </select>
+
+            <div class="rating-row">
+              <div>
+                <label for="menuItemRating">Food Rating</label>
+                <select id="menuItemRating" required>
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Good</option>
+                  <option value="3">3 - Average</option>
+                  <option value="2">2 - Bad</option>
+                  <option value="1">1 - Very Bad</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="catererRating">Caterer Rating</label>
+                <select id="catererRating" required>
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Good</option>
+                  <option value="3">3 - Average</option>
+                  <option value="2">2 - Bad</option>
+                  <option value="1">1 - Very Bad</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="comment">Comment</label>
+            <textarea
+              id="comment"
+              rows="4"
+              placeholder="Write your comment..."
+              required
+            ></textarea>
+
+            <button type="submit" id="ratingBtn">
+              Submit Rating
+            </button>
+
+          </form>
+        </section>
+
+        <!-- RIGHT: MY RATINGS -->
+        <section class="card">
+          <h2 class="card-title">⭐ My Previous Ratings</h2>
+
+          <div id="ratingsContainer">
+            <div class="empty-box">Loading ratings...</div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let currentUser = null;
+    let completedOrders = [];
+    let ratings = [];
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadCurrentUser();
+      loadCompletedOrders();
+      loadMyRatings();
+    });
+
+    function loadCurrentUser() {
+      const savedUser = localStorage.getItem("currentUser");
+
+      if (!savedUser) {
+        showError("Please login first.");
+        return;
+      }
+
+      currentUser = JSON.parse(savedUser);
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    function showSuccess(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+
+      setTimeout(function () {
+        successBox.style.display = "none";
+      }, 1800);
+    }
+
+    async function loadCompletedOrders() {
+      if (!currentUser || !currentUser.userId) {
+        return;
+      }
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Orders/user/" + currentUser.userId);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          showError(errorText || "Orders could not be loaded.");
+          return;
+        }
+
+        const allOrders = await response.json();
+
+        completedOrders = allOrders.filter(order => order.status === "Completed");
+
+        fillOrderSelect();
+        updateStats();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    function fillOrderSelect() {
+      const orderSelect = document.getElementById("orderSelect");
+
+      orderSelect.innerHTML = `<option value="">Select completed order</option>`;
+
+      completedOrders.forEach(order => {
+        orderSelect.innerHTML += `
+          <option value="${order.id}">
+            Order #${order.id} - ${order.restaurantName} - $${Number(order.totalPrice).toFixed(2)}
+          </option>
+        `;
+      });
+
+      document.getElementById("completedOrders").innerText = completedOrders.length;
+    }
+
+    function fillMenuItemSelect() {
+      const orderId = parseInt(document.getElementById("orderSelect").value);
+      const menuItemSelect = document.getElementById("menuItemSelect");
+
+      menuItemSelect.innerHTML = `<option value="">Select menu item</option>`;
+
+      const order = completedOrders.find(o => o.id === orderId);
+
+      if (!order) return;
+
+      order.items.forEach(item => {
+        menuItemSelect.innerHTML += `
+          <option value="${item.menuItemId}">
+            ${item.menuItemTitle}
+          </option>
+        `;
+      });
+    }
+
+    async function loadMyRatings() {
+      const container = document.getElementById("ratingsContainer");
+
+      if (!currentUser || !currentUser.userId) {
+        container.innerHTML = `
+          <div class="empty-box">
+            Please login first to view ratings.
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Ratings/user/" + currentUser.userId);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          container.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        ratings = await response.json();
+
+        renderRatings();
+        updateStats();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend. Make sure backend is running on http://localhost:5252
+          </div>
+        `;
+      }
+    }
+
+    function renderRatings() {
+      const container = document.getElementById("ratingsContainer");
+
+      if (!ratings || ratings.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No ratings found yet.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+
+      ratings.forEach(rating => {
+        const card = document.createElement("div");
+        card.className = "rating-card";
+
+        card.innerHTML = `
+          <h3>${rating.menuItemTitle}</h3>
+
+          <p>
+            Order #${rating.orderId}<br />
+            Date: ${formatDate(rating.createdAt)}<br />
+            Order Status: ${rating.orderStatus}
+          </p>
+
+          <p>
+            Food Rating:
+            <span class="stars">${stars(rating.menuItemRating)}</span>
+            (${rating.menuItemRating}/5)
+          </p>
+
+          <p>
+            Caterer Rating:
+            <span class="stars">${stars(rating.catererRating)}</span>
+            (${rating.catererRating}/5)
+          </p>
+
+          <p>
+            <strong>Comment:</strong><br />
+            ${rating.comment}
+          </p>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    async function createRating(event) {
+      event.preventDefault();
+
+      if (!currentUser || !currentUser.userId) {
+        showError("Please login first.");
+        return;
+      }
+
+      const orderId = parseInt(document.getElementById("orderSelect").value);
+      const menuItemId = parseInt(document.getElementById("menuItemSelect").value);
+
+      if (!orderId || !menuItemId) {
+        showError("Please select order and menu item.");
+        return;
+      }
+
+      const ratingData = {
+        userId: currentUser.userId,
+        orderId: orderId,
+        menuItemId: menuItemId,
+        menuItemRating: parseInt(document.getElementById("menuItemRating").value),
+        catererRating: parseInt(document.getElementById("catererRating").value),
+        comment: document.getElementById("comment").value.trim()
+      };
+
+      const ratingBtn = document.getElementById("ratingBtn");
+      ratingBtn.disabled = true;
+      ratingBtn.innerText = "Submitting...";
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Ratings", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(ratingData)
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          showError(errorText || "Rating could not be created.");
+          return;
+        }
+
+        showSuccess("Rating created successfully.");
+
+        event.target.reset();
+
+        await loadMyRatings();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      } finally {
+        ratingBtn.disabled = false;
+        ratingBtn.innerText = "Submit Rating";
+      }
+    }
+
+    function stars(count) {
+      let result = "";
+
+      for (let i = 0; i < count; i++) {
+        result += "★";
+      }
+
+      for (let i = count; i < 5; i++) {
+        result += "☆";
+      }
+
+      return result;
+    }
+
+    function formatDate(dateText) {
+      const date = new Date(dateText);
+
+      if (isNaN(date.getTime())) {
+        return dateText;
+      }
+
+      return date.toLocaleString();
+    }
+
+    function updateStats() {
+      document.getElementById("totalRatings").innerText = ratings.length;
+      document.getElementById("completedOrders").innerText = completedOrders.length;
+
+      if (ratings.length === 0) {
+        document.getElementById("avgFoodRating").innerText = "0";
+        document.getElementById("avgCatererRating").innerText = "0";
+        return;
+      }
+
+      const foodAvg = ratings.reduce((sum, r) => sum + Number(r.menuItemRating), 0) / ratings.length;
+      const catererAvg = ratings.reduce((sum, r) => sum + Number(r.catererRating), 0) / ratings.length;
+
+      document.getElementById("avgFoodRating").innerText = foodAvg.toFixed(1);
+      document.getElementById("avgCatererRating").innerText = catererAvg.toFixed(1);
+    }
+  </script>
+
+</body>
+</html>

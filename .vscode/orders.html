@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | My Orders</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    .toolbar {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      box-shadow: var(--soft-shadow);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.5fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--panda-black);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .order-card {
+      background:
+        radial-gradient(circle at 95% 10%, rgba(255, 213, 107, 0.25), transparent 90px),
+        rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--soft-shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-card::after {
+      content: "🥢";
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      font-size: 34px;
+      opacity: 0.17;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .order-top h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+      color: var(--panda-black);
+      font-weight: 900;
+    }
+
+    .order-top p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .status-preparing {
+      background: #fff7df;
+      color: #7a5b00;
+    }
+
+    .status-completed {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status-cancelled {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .items-box {
+      background: rgba(247, 247, 247, 0.9);
+      border: 1px dashed var(--mid-gray);
+      border-radius: 22px;
+      padding: 14px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .items-box h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--panda-black);
+      font-weight: 900;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--mid-gray);
+      padding: 9px 0;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row small {
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .order-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .small-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--bamboo-green), var(--bamboo-dark));
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: white;
+      color: var(--panda-black);
+      border: 1px solid var(--mid-gray);
+    }
+
+    .pink-btn {
+      background: linear-gradient(135deg, var(--sakura-pink), var(--sakura-dark));
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pagination button {
+      width: auto;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .pagination-info {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 850px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .order-actions {
+        justify-content: flex-start;
+      }
+
+      .item-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      🐼 Panda<span>Bites</span>
+    </div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="cart.html">🛒 Cart</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">🎍 User Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="dashboard/user.html">
+            <span class="sidebar-icon">📊</span> Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="orders.html" class="active">
+            <span class="sidebar-icon">📦</span> My Orders
+          </a>
+        </li>
+
+        <li>
+          <a href="menu.html">
+            <span class="sidebar-icon">🍱</span> Browse Menu
+          </a>
+        </li>
+
+        <li>
+          <a href="map.html">
+            <span class="sidebar-icon">📍</span> Nearby Restaurants
+          </a>
+        </li>
+
+        <li>
+          <a href="cart.html">
+            <span class="sidebar-icon">🛒</span> Cart
+          </a>
+        </li>
+
+        <li>
+          <a href="ratings.html">
+            <span class="sidebar-icon">⭐</span> My Ratings
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">📦 My PandaBites Orders</h1>
+        <p class="page-subtitle">
+          View your Asian catering orders, receipts, statuses, and ordered menu details.
+        </p>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div>
+            <span class="stat-value" id="totalOrders">0</span>
+            <span class="stat-label">Total Orders</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div>
+            <span class="stat-value" id="activeOrders">0</span>
+            <span class="stat-label">Active Orders</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div>
+            <span class="stat-value" id="completedOrders">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div>
+            <span class="stat-value" id="totalSpent">0 TL</span>
+            <span class="stat-label">Total Spent</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="toolbar">
+        <div>
+          <label for="searchInput">Search</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by restaurant, item, status..."
+            oninput="applyFilters()"
+          />
+        </div>
+
+        <div>
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" onchange="applyFilters()">
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pageSizeSelect">Page Size</label>
+          <select id="pageSizeSelect" onchange="changePageSize()">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">🍱 Order List</h2>
+
+        <div id="ordersContainer">
+          <div class="empty-box">Loading orders...</div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-info" id="paginationInfo">
+            Page 1
+          </div>
+
+          <div class="pagination-buttons">
+            <button onclick="previousPage()">Previous</button>
+            <button onclick="nextPage()">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let currentUser = null;
+    let allOrders = [];
+    let filteredOrders = [];
+    let currentPage = 1;
+    let pageSize = 5;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadCurrentUser();
+      loadOrders();
+    });
+
+    function formatMoney(value) {
+      return Number(value || 0).toFixed(2) + " TL";
+    }
+
+    function loadCurrentUser() {
+      const savedUser = localStorage.getItem("currentUser");
+
+      if (!savedUser) {
+        showError("Please login first.");
+        document.getElementById("ordersContainer").innerHTML = `
+          <div class="empty-box">
+            Please login first to view your orders.
+          </div>
+        `;
+        return;
+      }
+
+      currentUser = JSON.parse(savedUser);
+    }
+
+    async function loadOrders() {
+      if (!currentUser || !currentUser.userId) {
+        return;
+      }
+
+      const container = document.getElementById("ordersContainer");
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Orders/user/" + currentUser.userId);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          container.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        allOrders = await response.json();
+        filteredOrders = allOrders;
+
+        updateStats();
+        renderOrders();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend. Make sure backend is running on http://localhost:5252
+          </div>
+        `;
+      }
+    }
+
+    function applyFilters() {
+      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
+      const statusValue = document.getElementById("statusFilter").value;
+
+      filteredOrders = allOrders.filter(order => {
+        let itemText = "";
+
+        if (order.items) {
+          order.items.forEach(item => {
+            itemText += `
+              ${item.menuItemTitle || ""}
+              ${item.selectedOptionsText || ""}
+            `;
+          });
+        }
+
+        const combinedText = `
+          ${order.id || ""}
+          ${order.restaurantName || ""}
+          ${order.status || ""}
+          ${itemText}
+        `.toLowerCase();
+
+        const matchesSearch = combinedText.includes(searchText);
+        const matchesStatus = statusValue === "All" || order.status === statusValue;
+
+        return matchesSearch && matchesStatus;
+      });
+
+      currentPage = 1;
+      renderOrders();
+    }
+
+    function changePageSize() {
+      pageSize = Number(document.getElementById("pageSizeSelect").value);
+      currentPage = 1;
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const container = document.getElementById("ordersContainer");
+
+      if (!filteredOrders || filteredOrders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No orders found.
+          </div>
+        `;
+        updatePaginationInfo();
+        return;
+      }
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = startIndex + pageSize;
+      const pageOrders = filteredOrders.slice(startIndex, endIndex);
+
+      container.innerHTML = "";
+
+      pageOrders.forEach(order => {
+        const orderCard = document.createElement("div");
+        orderCard.className = "order-card";
+
+        let itemRows = "";
+
+        if (order.items && order.items.length > 0) {
+          order.items.forEach(item => {
+            const lineTotal = Number(item.unitPrice) * Number(item.quantity);
+
+            itemRows += `
+              <div class="item-row">
+                <div>
+                  <strong>🍜 ${item.menuItemTitle || "Menu Item"}</strong><br />
+                  <small>${item.selectedOptionsText || "No options"}</small>
+                </div>
+
+                <div>
+                  Qty: ${item.quantity} |
+                  Unit: ${formatMoney(item.unitPrice)} |
+                  Total: ${formatMoney(lineTotal)}
+                </div>
+              </div>
+            `;
+          });
+        } else {
+          itemRows = `
+            <div class="item-row">
+              <div>No item details found.</div>
+            </div>
+          `;
+        }
+
+        orderCard.innerHTML = `
+          <div class="order-top">
+            <div>
+              <h3>🐼 Order #${order.id}</h3>
+              <p>
+                <strong>Restaurant:</strong> ${order.restaurantName || "Unknown"}<br />
+                <strong>Order Date:</strong> ${formatDate(order.orderDate)}<br />
+                <strong>Total Price:</strong> ${formatMoney(order.totalPrice)}
+              </p>
+            </div>
+
+            <span class="status-pill ${getStatusClass(order.status)}">
+              ${order.status || "Pending"}
+            </span>
+          </div>
+
+          <div class="items-box">
+            <h4>🥢 Ordered Items</h4>
+            ${itemRows}
+          </div>
+
+          <div class="order-actions">
+            <a class="small-btn secondary-btn" href="menu.html">
+              🍜 Order Again
+            </a>
+
+            <a class="small-btn" href="receipt.html?orderId=${order.id}">
+              🧾 View Receipt
+            </a>
+
+            ${order.status === "Completed"
+              ? `<a class="small-btn pink-btn" href="ratings.html">⭐ Rate Order</a>`
+              : ""}
+          </div>
+        `;
+
+        container.appendChild(orderCard);
+      });
+
+      updatePaginationInfo();
+    }
+
+    function updateStats() {
+      const total = allOrders.length;
+
+      const active = allOrders.filter(order =>
+        order.status === "Pending" || order.status === "Preparing"
+      ).length;
+
+      const completed = allOrders.filter(order =>
+        order.status === "Completed"
+      ).length;
+
+      const spent = allOrders.reduce((sum, order) => {
+        return sum + Number(order.totalPrice || 0);
+      }, 0);
+
+      document.getElementById("totalOrders").innerText = total;
+      document.getElementById("activeOrders").innerText = active;
+      document.getElementById("completedOrders").innerText = completed;
+      document.getElementById("totalSpent").innerText = formatMoney(spent);
+    }
+
+    function getStatusClass(status) {
+      if (status === "Completed") {
+        return "status-completed";
+      }
+
+      if (status === "Cancelled") {
+        return "status-cancelled";
+      }
+
+      if (status === "Pending") {
+        return "status-pending";
+      }
+
+      return "status-preparing";
+    }
+
+    function previousPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderOrders();
+      }
+    }
+
+    function nextPage() {
+      const totalPages = Math.ceil(filteredOrders.length / pageSize);
+
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderOrders();
+      }
+    }
+
+    function updatePaginationInfo() {
+      const totalPages = Math.ceil(filteredOrders.length / pageSize) || 1;
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const start = filteredOrders.length === 0
+        ? 0
+        : (currentPage - 1) * pageSize + 1;
+
+      const end = Math.min(currentPage * pageSize, filteredOrders.length);
+
+      document.getElementById("paginationInfo").innerText =
+        "Showing " + start + " - " + end + " of " + filteredOrders.length +
+        " | Page " + currentPage + " of " + totalPages;
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    function formatDate(dateText) {
+      const date = new Date(dateText);
+
+      if (isNaN(date.getTime())) {
+        return dateText;
+      }
+
+      return date.toLocaleString("tr-TR");
+    }
+  </script>
+
+</body>
+</html>

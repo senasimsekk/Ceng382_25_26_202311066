@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Caterer Orders</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../public/css/styles.css" />
+
+  <style>
+    .toolbar {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.5fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--panda-black);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .order-card {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .order-top h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: var(--panda-black);
+    }
+
+    .order-top p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .status-preparing {
+      background: #fff7df;
+      color: #7a5b00;
+    }
+
+    .status-completed {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status-cancelled {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .items-box {
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .items-box h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--panda-black);
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--mid-gray);
+      padding: 8px 0;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .small-btn {
+      display: inline-block;
+      padding: 9px 13px;
+      border-radius: var(--radius);
+      background: var(--bamboo-green);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      width: auto;
+    }
+
+    .small-btn:hover {
+      opacity: 0.9;
+    }
+
+    .yellow-btn {
+      background: #fbc02d;
+      color: #333;
+    }
+
+    .red-btn {
+      background: #e53935;
+      color: white;
+    }
+
+    .gray-btn {
+      background: #f7f7f7;
+      color: #333;
+      border: 1px solid var(--mid-gray);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pagination button {
+      width: auto;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .pagination-info {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 850px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .order-actions {
+        justify-content: flex-start;
+      }
+
+      .item-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="../index.html">🏠 Home</a></li>
+      <li><a href="../menu.html">🍜 Menu</a></li>
+      <li><a href="../map.html">📍 Nearby</a></li>
+      <li><a href="../login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">👨‍🍳 Caterer Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="../dashboard/caterer.html">
+            <span class="sidebar-icon">📊</span> Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="menu.html">
+            <span class="sidebar-icon">🍱</span> My Menu
+          </a>
+        </li>
+
+        <li>
+          <a href="orders.html" class="active">
+            <span class="sidebar-icon">📦</span> Orders
+          </a>
+        </li>
+
+        <li>
+          <a href="../ratings.html">
+            <span class="sidebar-icon">⭐</span> Ratings
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">📦 Incoming Orders</h1>
+        <p class="page-subtitle">
+          View customer orders, filter them, and update order statuses.
+        </p>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+      <div class="success-box" id="successBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div>
+            <span class="stat-value" id="totalOrders">0</span>
+            <span class="stat-label">Total Orders</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div>
+            <span class="stat-value" id="pendingOrders">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🍳</div>
+          <div>
+            <span class="stat-value" id="preparingOrders">0</span>
+            <span class="stat-label">Preparing</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div>
+            <span class="stat-value" id="completedOrders">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="toolbar">
+        <div>
+          <label for="searchInput">Search</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by customer, email, item, status..."
+            oninput="applyFilters()"
+          />
+        </div>
+
+        <div>
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" onchange="applyFilters()">
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pageSizeSelect">Page Size</label>
+          <select id="pageSizeSelect" onchange="changePageSize()">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">📋 Orders List</h2>
+
+        <div id="ordersContainer">
+          <div class="empty-box">Loading orders...</div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-info" id="paginationInfo">
+            Page 1
+          </div>
+
+          <div class="pagination-buttons">
+            <button onclick="previousPage()">Previous</button>
+            <button onclick="nextPage()">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="../privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let currentUser = null;
+    let allOrders = [];
+    let filteredOrders = [];
+    let currentPage = 1;
+    let pageSize = 5;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadCurrentUser();
+      loadOrders();
+    });
+
+    function loadCurrentUser() {
+      const savedUser = localStorage.getItem("currentUser");
+
+      if (!savedUser) {
+        showError("Please login first.");
+        document.getElementById("ordersContainer").innerHTML = `
+          <div class="empty-box">
+            Please login first to view caterer orders.
+          </div>
+        `;
+        return;
+      }
+
+      currentUser = JSON.parse(savedUser);
+
+      if (!currentUser.catererId) {
+        showError("This page is only for caterers.");
+        document.getElementById("ordersContainer").innerHTML = `
+          <div class="empty-box">
+            Caterer account is required to view this page.
+          </div>
+        `;
+      }
+    }
+
+    async function loadOrders() {
+      if (!currentUser || !currentUser.catererId) {
+        return;
+      }
+
+      const container = document.getElementById("ordersContainer");
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Orders/caterer/" + currentUser.catererId);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          container.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        allOrders = await response.json();
+        filteredOrders = allOrders;
+
+        updateStats();
+        renderOrders();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend. Make sure backend is running on http://localhost:5252
+          </div>
+        `;
+      }
+    }
+
+    function applyFilters() {
+      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
+      const statusValue = document.getElementById("statusFilter").value;
+
+      filteredOrders = allOrders.filter(order => {
+        let itemText = "";
+
+        if (order.items) {
+          order.items.forEach(item => {
+            itemText += `
+              ${item.menuItemTitle || ""}
+              ${item.selectedOptionsText || ""}
+            `;
+          });
+        }
+
+        const combinedText = `
+          ${order.id || ""}
+          ${order.customerName || ""}
+          ${order.customerEmail || ""}
+          ${order.status || ""}
+          ${itemText}
+        `.toLowerCase();
+
+        const matchesSearch = combinedText.includes(searchText);
+        const matchesStatus = statusValue === "All" || order.status === statusValue;
+
+        return matchesSearch && matchesStatus;
+      });
+
+      currentPage = 1;
+      renderOrders();
+    }
+
+    function changePageSize() {
+      pageSize = Number(document.getElementById("pageSizeSelect").value);
+      currentPage = 1;
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const container = document.getElementById("ordersContainer");
+
+      if (!filteredOrders || filteredOrders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No orders found.
+          </div>
+        `;
+        updatePaginationInfo();
+        return;
+      }
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = startIndex + pageSize;
+      const pageOrders = filteredOrders.slice(startIndex, endIndex);
+
+      container.innerHTML = "";
+
+      pageOrders.forEach(order => {
+        const orderCard = document.createElement("div");
+        orderCard.className = "order-card";
+
+        let itemRows = "";
+
+        if (order.items && order.items.length > 0) {
+          order.items.forEach(item => {
+            const lineTotal = Number(item.unitPrice) * Number(item.quantity);
+
+            itemRows += `
+              <div class="item-row">
+                <div>
+                  <strong>${item.menuItemTitle}</strong><br />
+                  <small>${item.selectedOptionsText || "No options"}</small>
+                </div>
+
+                <div>
+                  Qty: ${item.quantity} |
+                  Unit: $${Number(item.unitPrice).toFixed(2)} |
+                  Total: $${lineTotal.toFixed(2)}
+                </div>
+              </div>
+            `;
+          });
+        } else {
+          itemRows = `
+            <div class="item-row">
+              <div>No item details found.</div>
+            </div>
+          `;
+        }
+
+        orderCard.innerHTML = `
+          <div class="order-top">
+            <div>
+              <h3>Order #${order.id}</h3>
+              <p>
+                Customer: ${order.customerName || "Unknown"}<br />
+                Email: ${order.customerEmail || "-"}<br />
+                Order Date: ${formatDate(order.orderDate)}<br />
+                Total Price: $${Number(order.totalPrice).toFixed(2)}
+              </p>
+            </div>
+
+            <span class="status-pill ${getStatusClass(order.status)}">
+              ${order.status}
+            </span>
+          </div>
+
+          <div class="items-box">
+            <h4>Ordered Items</h4>
+            ${itemRows}
+          </div>
+
+          <div class="order-actions">
+            ${renderStatusButtons(order)}
+          </div>
+        `;
+
+        container.appendChild(orderCard);
+      });
+
+      updatePaginationInfo();
+    }
+
+    function renderStatusButtons(order) {
+      if (order.status === "Completed" || order.status === "Cancelled") {
+        return `
+          <button class="small-btn gray-btn" disabled>
+            No Action
+          </button>
+        `;
+      }
+
+      let html = "";
+
+      if (order.status === "Pending") {
+        html += `
+          <button class="small-btn yellow-btn" onclick="updateOrderStatus(${order.id}, 'Preparing')">
+            Mark Preparing
+          </button>
+        `;
+      }
+
+      if (order.status === "Pending" || order.status === "Preparing") {
+        html += `
+          <button class="small-btn" onclick="updateOrderStatus(${order.id}, 'Completed')">
+            Mark Completed
+          </button>
+
+          <button class="small-btn red-btn" onclick="updateOrderStatus(${order.id}, 'Cancelled')">
+            Cancel
+          </button>
+        `;
+      }
+
+      return html;
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      try {
+        const response = await fetch(API_BASE_URL + "/Orders/" + orderId + "/status", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            status: status
+          })
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showError(text || "Order status could not be updated.");
+          return;
+        }
+
+        showSuccess("Order status updated to " + status + ".");
+        await loadOrders();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    function updateStats() {
+      const total = allOrders.length;
+      const pending = allOrders.filter(o => o.status === "Pending").length;
+      const preparing = allOrders.filter(o => o.status === "Preparing").length;
+      const completed = allOrders.filter(o => o.status === "Completed").length;
+
+      document.getElementById("totalOrders").innerText = total;
+      document.getElementById("pendingOrders").innerText = pending;
+      document.getElementById("preparingOrders").innerText = preparing;
+      document.getElementById("completedOrders").innerText = completed;
+    }
+
+    function getStatusClass(status) {
+      if (status === "Completed") {
+        return "status-completed";
+      }
+
+      if (status === "Cancelled") {
+        return "status-cancelled";
+      }
+
+      if (status === "Pending") {
+        return "status-pending";
+      }
+
+      return "status-preparing";
+    }
+
+    function previousPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderOrders();
+      }
+    }
+
+    function nextPage() {
+      const totalPages = Math.ceil(filteredOrders.length / pageSize);
+
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderOrders();
+      }
+    }
+
+    function updatePaginationInfo() {
+      const totalPages = Math.ceil(filteredOrders.length / pageSize) || 1;
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const start = filteredOrders.length === 0
+        ? 0
+        : (currentPage - 1) * pageSize + 1;
+
+      const end = Math.min(currentPage * pageSize, filteredOrders.length);
+
+      document.getElementById("paginationInfo").innerText =
+        "Showing " + start + " - " + end + " of " + filteredOrders.length +
+        " | Page " + currentPage + " of " + totalPages;
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    function showSuccess(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+
+      setTimeout(function () {
+        successBox.style.display = "none";
+      }, 1600);
+    }
+
+    function formatDate(dateText) {
+      const date = new Date(dateText);
+
+      if (isNaN(date.getTime())) {
+        return dateText || "-";
+      }
+
+      return date.toLocaleString();
+    }
+  </script>
+
+</body>
+</html>

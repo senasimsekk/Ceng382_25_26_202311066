@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Caterer Menu</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../public/css/styles.css" />
+
+  <style>
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .form-note {
+      background: #f4f9f1;
+      color: var(--bamboo-dark);
+      border-left: 4px solid var(--bamboo-green);
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .image-preview {
+      width: 100%;
+      height: 180px;
+      background: #f7f7f7;
+      border: 1px dashed var(--mid-gray);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #777;
+      font-size: 13px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .menu-image {
+      height: 150px;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      overflow: hidden;
+    }
+
+    .menu-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-content {
+      padding: 14px;
+    }
+
+    .menu-content h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+      color: var(--panda-black);
+    }
+
+    .menu-content p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .type-pill {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .option-list {
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 12px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .option-list strong {
+      color: var(--panda-black);
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--bamboo-dark);
+      margin-bottom: 10px;
+    }
+
+    .delete-btn {
+      background: #e53935;
+      width: auto;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background: #b71c1c;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 950px) {
+      .menu-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="../index.html">🏠 Home</a></li>
+      <li><a href="../menu.html">🍜 Menu</a></li>
+      <li><a href="../map.html">📍 Nearby</a></li>
+      <li><a href="../login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">👨‍🍳 Caterer Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="../dashboard/caterer.html">
+            <span class="sidebar-icon">📊</span> Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="menu.html" class="active">
+            <span class="sidebar-icon">🍱</span> My Menu Packages
+          </a>
+        </li>
+
+        <li>
+          <a href="orders.html">
+            <span class="sidebar-icon">📦</span> Orders
+          </a>
+        </li>
+
+        <li>
+          <a href="../ratings.html">
+            <span class="sidebar-icon">⭐</span> Ratings
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">🍱 Menu Package Management</h1>
+        <p class="page-subtitle">
+          Add wedding, breakfast, birthday, corporate, vegan, and daily menu packages.
+        </p>
+      </div>
+
+      <div class="success-box" id="successBox"></div>
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🍱</div>
+          <div>
+            <span class="stat-value" id="totalMenus">0</span>
+            <span class="stat-label">Total Menus</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💍</div>
+          <div>
+            <span class="stat-value" id="weddingMenus">0</span>
+            <span class="stat-label">Wedding</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🥐</div>
+          <div>
+            <span class="stat-value" id="breakfastMenus">0</span>
+            <span class="stat-label">Breakfast</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📸</div>
+          <div>
+            <span class="stat-value" id="imageMenus">0</span>
+            <span class="stat-label">With Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-layout">
+
+        <section class="card">
+          <h2 class="card-title">➕ Add New Menu Package</h2>
+
+          <div class="form-note">
+            Example menu packages: Wedding Menu, Breakfast Menu, Birthday Menu, Corporate Lunch Menu.
+            Extra/add and remove options are created automatically based on menu type.
+          </div>
+
+          <form onsubmit="createMenuItem(event)">
+            <label for="title">Menu Name</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="Wedding Menu"
+              required
+            />
+
+            <label for="menuType">Menu Type</label>
+            <select id="menuType" required>
+              <option value="">Select menu type</option>
+              <option value="Wedding">Wedding Menu</option>
+              <option value="Breakfast">Breakfast Menu</option>
+              <option value="Birthday">Birthday Menu</option>
+              <option value="Corporate">Corporate Menu</option>
+              <option value="Vegan">Vegan Menu</option>
+              <option value="Daily">Daily Menu</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              rows="4"
+              placeholder="Includes soup, main dish, dessert, drinks..."
+              required
+            ></textarea>
+
+            <label for="price">Price</label>
+            <input
+              type="number"
+              id="price"
+              placeholder="450"
+              min="1"
+              step="0.01"
+              required
+            />
+
+            <label for="imageFile">Menu Image</label>
+            <input
+              type="file"
+              id="imageFile"
+              accept="image/*"
+              onchange="previewSelectedImage()"
+              required
+            />
+
+            <div class="image-preview" id="imagePreview">
+              Image preview will appear here
+            </div>
+
+            <button type="submit" id="addMenuBtn">
+              Add Menu Package
+            </button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">📋 My Menu Packages</h2>
+
+          <div id="menuContainer">
+            <div class="empty-box">Loading menu packages...</div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="../privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+    const BACKEND_BASE_URL = "http://localhost:5252";
+
+    let currentUser = null;
+    let menuItems = [];
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadCurrentUser();
+      loadMenuItems();
+    });
+
+    function loadCurrentUser() {
+      const savedUser = localStorage.getItem("currentUser");
+
+      if (!savedUser) {
+        showError("Please login first.");
+        return;
+      }
+
+      currentUser = JSON.parse(savedUser);
+
+      if (!currentUser.catererId) {
+        showError("This page is only for caterers.");
+      }
+    }
+
+    async function loadMenuItems() {
+      const container = document.getElementById("menuContainer");
+
+      if (!currentUser || !currentUser.catererId) {
+        container.innerHTML = `
+          <div class="empty-box">
+            Caterer account is required to view menu packages.
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const response = await fetch(API_BASE_URL + "/MenuItems/caterer/" + currentUser.catererId);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          container.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        menuItems = await response.json();
+
+        renderMenuItems();
+        updateStats();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend.
+          </div>
+        `;
+      }
+    }
+
+    async function createMenuItem(event) {
+      event.preventDefault();
+
+      if (!currentUser || !currentUser.catererId) {
+        showError("Caterer account is required.");
+        return;
+      }
+
+      const title = document.getElementById("title").value.trim();
+      const menuType = document.getElementById("menuType").value;
+      const description = document.getElementById("description").value.trim();
+      const price = Number(document.getElementById("price").value);
+      const imageFile = document.getElementById("imageFile").files[0];
+
+      if (!imageFile) {
+        showError("Please select a menu image.");
+        return;
+      }
+
+      const addBtn = document.getElementById("addMenuBtn");
+      addBtn.disabled = true;
+      addBtn.innerText = "Uploading Image...";
+
+      try {
+        const imagePath = await uploadImage(imageFile);
+
+        addBtn.innerText = "Adding Menu...";
+
+        const menuData = {
+          title: title,
+          menuType: menuType,
+          category: menuType,
+          description: description,
+          price: price,
+          imagePath: imagePath,
+          isAvailable: true,
+          catererId: currentUser.catererId,
+          customizationOptions: getDefaultOptions(menuType)
+        };
+
+        const response = await fetch(API_BASE_URL + "/MenuItems", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(menuData)
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showError(text || "Menu package could not be created.");
+          return;
+        }
+
+        showSuccess("Menu package added successfully.");
+
+        document.querySelector("form").reset();
+        document.getElementById("imagePreview").innerHTML = "Image preview will appear here";
+
+        await loadMenuItems();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not create menu package.");
+      } finally {
+        addBtn.disabled = false;
+        addBtn.innerText = "Add Menu Package";
+      }
+    }
+
+    function getDefaultOptions(menuType) {
+      if (menuType === "Wedding") {
+        return [
+          { name: "Extra Dessert Plate", optionType: "Add", extraPrice: 120 },
+          { name: "Extra Soft Drink Package", optionType: "Add", extraPrice: 90 },
+          { name: "Remove Salad", optionType: "Remove", extraPrice: 0 },
+          { name: "Remove Rice", optionType: "Remove", extraPrice: 0 }
+        ];
+      }
+
+      if (menuType === "Breakfast") {
+        return [
+          { name: "Extra Tea Service", optionType: "Add", extraPrice: 50 },
+          { name: "Extra Fruit Cup", optionType: "Add", extraPrice: 70 },
+          { name: "Remove Boiled Egg", optionType: "Remove", extraPrice: 0 },
+          { name: "Remove Olives", optionType: "Remove", extraPrice: 0 }
+        ];
+      }
+
+      if (menuType === "Corporate") {
+        return [
+          { name: "Extra Spring Roll", optionType: "Add", extraPrice: 80 },
+          { name: "Extra Dessert", optionType: "Add", extraPrice: 65 },
+          { name: "Remove Drink", optionType: "Remove", extraPrice: 0 },
+          { name: "Remove Salad", optionType: "Remove", extraPrice: 0 }
+        ];
+      }
+
+      if (menuType === "Birthday") {
+        return [
+          { name: "Extra Cupcake Box", optionType: "Add", extraPrice: 100 },
+          { name: "Extra Party Snack Plate", optionType: "Add", extraPrice: 85 },
+          { name: "Remove Fries", optionType: "Remove", extraPrice: 0 },
+          { name: "Remove Fruit Juice", optionType: "Remove", extraPrice: 0 }
+        ];
+      }
+
+      if (menuType === "Vegan") {
+        return [
+          { name: "Extra Tofu Portion", optionType: "Add", extraPrice: 95 },
+          { name: "Extra Vegan Dessert", optionType: "Add", extraPrice: 75 },
+          { name: "Remove Herbal Drink", optionType: "Remove", extraPrice: 0 },
+          { name: "Remove Salad", optionType: "Remove", extraPrice: 0 }
+        ];
+      }
+
+      if (menuType === "Daily") {
+        return [
+          { name: "Extra Soup", optionType: "Add", extraPrice: 60 },
+          { name: "Extra Noodle Portion", optionType: "Add", extraPrice: 90 },
+          { name: "Remove Dessert", optionType: "Remove", extraPrice: 0 },
+          { name: "Remove Drink", optionType: "Remove", extraPrice: 0 }
+        ];
+      }
+
+      return [];
+    }
+
+    async function uploadImage(imageFile) {
+      const formData = new FormData();
+      formData.append("imageFile", imageFile);
+
+      const response = await fetch(API_BASE_URL + "/MenuItems/upload-image", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data || "Image upload failed.");
+      }
+
+      return data.imagePath || data.imageUrl;
+    }
+
+    async function deleteMenuItem(id) {
+      const confirmed = confirm("Are you sure you want to delete this menu package?");
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+        const response = await fetch(API_BASE_URL + "/MenuItems/" + id, {
+          method: "DELETE"
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showError(text || "Menu package could not be deleted.");
+          return;
+        }
+
+        showSuccess("Menu package deleted successfully.");
+        await loadMenuItems();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    function renderMenuItems() {
+      const container = document.getElementById("menuContainer");
+
+      if (!menuItems || menuItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No menu packages found. Add your first package.
+          </div>
+        `;
+        return;
+      }
+
+      let cards = "";
+
+      menuItems.forEach(item => {
+        const imagePath = item.imagePath || item.imageUrl || "";
+        const imageUrl = imagePath.startsWith("http")
+          ? imagePath
+          : BACKEND_BASE_URL + imagePath;
+
+        cards += `
+          <div class="menu-card">
+            <div class="menu-image">
+              ${imagePath
+                ? `<img src="${imageUrl}" alt="${item.title}" />`
+                : `🍱`}
+            </div>
+
+            <div class="menu-content">
+              <span class="type-pill">${item.menuType || item.category || "Menu"}</span>
+
+              <h3>${item.title}</h3>
+
+              <p>
+                ${item.description || "No description"}
+              </p>
+
+              <div class="option-list">
+                ${renderOptions(item.customizationOptions)}
+              </div>
+
+              <div class="price">
+                ${Number(item.price).toFixed(2)} TL
+              </div>
+
+              <button class="delete-btn" onclick="deleteMenuItem(${item.id})">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="menu-grid">
+          ${cards}
+        </div>
+      `;
+    }
+
+    function renderOptions(options) {
+      if (!options || options.length === 0) {
+        return "<strong>Options:</strong><br />No extra/remove options.";
+      }
+
+      let addOptions = "";
+      let removeOptions = "";
+
+      options.forEach(option => {
+        if (option.optionType === "Add") {
+          addOptions += `+ ${option.name} (${Number(option.extraPrice).toFixed(2)} TL)<br />`;
+        } else {
+          removeOptions += `- ${option.name}<br />`;
+        }
+      });
+
+      return `
+        <strong>Add Options:</strong><br />
+        ${addOptions || "No add options.<br />"}
+        <strong>Remove Options:</strong><br />
+        ${removeOptions || "No remove options.<br />"}
+      `;
+    }
+
+    function previewSelectedImage() {
+      const fileInput = document.getElementById("imageFile");
+      const preview = document.getElementById("imagePreview");
+
+      const file = fileInput.files[0];
+
+      if (!file) {
+        preview.innerHTML = "Image preview will appear here";
+        return;
+      }
+
+      const imageUrl = URL.createObjectURL(file);
+
+      preview.innerHTML = `
+        <img src="${imageUrl}" alt="Selected menu image" />
+      `;
+    }
+
+    function updateStats() {
+      const total = menuItems.length;
+      const wedding = menuItems.filter(m => m.menuType === "Wedding" || m.category === "Wedding").length;
+      const breakfast = menuItems.filter(m => m.menuType === "Breakfast" || m.category === "Breakfast").length;
+      const withImage = menuItems.filter(m => m.imagePath || m.imageUrl).length;
+
+      document.getElementById("totalMenus").innerText = total;
+      document.getElementById("weddingMenus").innerText = wedding;
+      document.getElementById("breakfastMenus").innerText = breakfast;
+      document.getElementById("imageMenus").innerText = withImage;
+    }
+
+    function showSuccess(message) {
+      const successBox = document.getElementById("successBox");
+      const errorBox = document.getElementById("errorBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+
+      setTimeout(function () {
+        successBox.style.display = "none";
+      }, 1800);
+    }
+
+    function showError(message) {
+      const successBox = document.getElementById("successBox");
+      const errorBox = document.getElementById("errorBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+  </script>
+
+</body>
+</html>

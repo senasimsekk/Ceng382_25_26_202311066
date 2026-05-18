@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Admin Users</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../public/css/styles.css" />
+
+  <style>
+    .toolbar {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.5fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--panda-black);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 950px;
+    }
+
+    .users-table th,
+    .users-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--mid-gray);
+      text-align: left;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    .users-table th {
+      background: #f4f9f1;
+      color: var(--bamboo-dark);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .role-pill {
+      background: #f7f7f7;
+      color: #444;
+      border: 1px solid var(--mid-gray);
+    }
+
+    .active-pill,
+    .approved-pill {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .passive-pill,
+    .blocked-pill {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .waiting-pill {
+      background: #fff7df;
+      color: #7a5b00;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 11px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .green-btn {
+      background: #4caf50;
+      color: white;
+    }
+
+    .red-btn {
+      background: #e53935;
+      color: white;
+    }
+
+    .yellow-btn {
+      background: #fbc02d;
+      color: #333;
+    }
+
+    .gray-btn {
+      background: #f7f7f7;
+      color: #333;
+      border: 1px solid var(--mid-gray);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pagination button {
+      width: auto;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .pagination-info {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 850px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="../index.html">🏠 Home</a></li>
+      <li><a href="../menu.html">🍜 Menu</a></li>
+      <li><a href="../map.html">📍 Nearby</a></li>
+      <li><a href="../login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">🛡️ Admin Panel</div>
+
+      <ul class="menu">
+        <li>
+          <a href="../dashboard/admin.html">
+            <span class="sidebar-icon">📊</span> Admin Overview
+          </a>
+        </li>
+
+        <li>
+          <a href="users.html" class="active">
+            <span class="sidebar-icon">👥</span> Users
+          </a>
+        </li>
+
+        <li>
+          <a href="logs.html">
+            <span class="sidebar-icon">🗒️</span> System Logs
+          </a>
+        </li>
+
+        <li>
+          <a href="../email-demo.html">
+            <span class="sidebar-icon">📧</span> Email Demo
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">👥 User Management</h1>
+        <p class="page-subtitle">
+          Manage customers, caterers, account status, and caterer approval.
+        </p>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+      <div class="success-box" id="successBox"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div>
+            <span class="stat-value" id="totalUsers">0</span>
+            <span class="stat-label">Total Users</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🎍</div>
+          <div>
+            <span class="stat-value" id="customerCount">0</span>
+            <span class="stat-label">Customers</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👨‍🍳</div>
+          <div>
+            <span class="stat-value" id="catererCount">0</span>
+            <span class="stat-label">Caterers</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div>
+            <span class="stat-value" id="approvedCount">0</span>
+            <span class="stat-label">Approved Caterers</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="toolbar">
+        <div>
+          <label for="searchInput">Search</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name, email, city, restaurant..."
+            oninput="applyFilters()"
+          />
+        </div>
+
+        <div>
+          <label for="roleFilter">Role</label>
+          <select id="roleFilter" onchange="applyFilters()">
+            <option value="All">All Roles</option>
+            <option value="User">User</option>
+            <option value="Caterer">Caterer</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pageSizeSelect">Page Size</label>
+          <select id="pageSizeSelect" onchange="changePageSize()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">📋 Users Table</h2>
+
+        <div id="tableContainer">
+          <div class="empty-box">Loading users...</div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-info" id="paginationInfo">
+            Page 1
+          </div>
+
+          <div class="pagination-buttons">
+            <button onclick="previousPage()">Previous</button>
+            <button onclick="nextPage()">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="../privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let allUsers = [];
+    let filteredUsers = [];
+    let currentPage = 1;
+    let pageSize = 10;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadUsers();
+    });
+
+    async function loadUsers() {
+      const container = document.getElementById("tableContainer");
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Users");
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          container.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        allUsers = await response.json();
+        filteredUsers = allUsers;
+
+        updateStats();
+        renderTable();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend. Make sure backend is running on http://localhost:5252
+          </div>
+        `;
+      }
+    }
+
+    function applyFilters() {
+      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
+      const roleValue = document.getElementById("roleFilter").value;
+
+      filteredUsers = allUsers.filter(user => {
+        const combinedText = `
+          ${user.fullName || ""}
+          ${user.firstName || ""}
+          ${user.lastName || ""}
+          ${user.email || ""}
+          ${user.city || ""}
+          ${user.address || ""}
+          ${user.roleName || ""}
+          ${user.restaurantName || ""}
+          ${user.restaurantAddress || ""}
+        `.toLowerCase();
+
+        const matchesSearch = combinedText.includes(searchText);
+        const matchesRole = roleValue === "All" || user.roleName === roleValue;
+
+        return matchesSearch && matchesRole;
+      });
+
+      currentPage = 1;
+      renderTable();
+    }
+
+    function changePageSize() {
+      pageSize = Number(document.getElementById("pageSizeSelect").value);
+      currentPage = 1;
+      renderTable();
+    }
+
+    function renderTable() {
+      const container = document.getElementById("tableContainer");
+
+      if (!filteredUsers || filteredUsers.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            No users found.
+          </div>
+        `;
+        updatePaginationInfo();
+        return;
+      }
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = startIndex + pageSize;
+      const pageUsers = filteredUsers.slice(startIndex, endIndex);
+
+      let rows = "";
+
+      pageUsers.forEach(user => {
+        const userId = user.id || user.userId;
+        const catererId = user.catererId;
+
+        rows += `
+          <tr>
+            <td>
+              <strong>${user.fullName || ((user.firstName || "") + " " + (user.lastName || ""))}</strong><br />
+              <small>${user.email || "-"}</small>
+            </td>
+
+            <td>
+              <span class="pill role-pill">${user.roleName || "-"}</span>
+            </td>
+
+            <td>
+              ${user.city || "-"}<br />
+              <small>${user.address || ""}</small>
+            </td>
+
+            <td>
+              ${user.restaurantName || "-"}<br />
+              <small>${user.restaurantAddress || ""}</small>
+            </td>
+
+            <td>
+              ${user.isActive
+                ? `<span class="pill active-pill">Active</span>`
+                : `<span class="pill passive-pill">Passive</span>`}
+            </td>
+
+            <td>
+              ${user.roleName === "Caterer"
+                ? renderCatererStatus(user)
+                : "-"}
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                ${renderUserActions(userId, user)}
+                ${renderCatererActions(catererId, user)}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="table-wrapper">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Role</th>
+                <th>Location</th>
+                <th>Restaurant</th>
+                <th>Account</th>
+                <th>Caterer Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      updatePaginationInfo();
+    }
+
+    function renderCatererStatus(user) {
+      const approved = user.isApproved;
+      const blocked = user.isBlocked;
+
+      let html = "";
+
+      if (approved) {
+        html += `<span class="pill approved-pill">Approved</span> `;
+      } else {
+        html += `<span class="pill waiting-pill">Waiting</span> `;
+      }
+
+      if (blocked) {
+        html += `<span class="pill blocked-pill">Blocked</span>`;
+      }
+
+      return html;
+    }
+
+    function renderUserActions(userId, user) {
+      if (!userId) {
+        return "";
+      }
+
+      if (user.roleName === "Admin") {
+        return `<span class="pill role-pill">Admin</span>`;
+      }
+
+      if (user.isActive) {
+        return `
+          <button class="small-btn red-btn" onclick="changeActiveStatus(${userId}, false)">
+            Make Passive
+          </button>
+        `;
+      }
+
+      return `
+        <button class="small-btn green-btn" onclick="changeActiveStatus(${userId}, true)">
+          Make Active
+        </button>
+      `;
+    }
+
+    function renderCatererActions(catererId, user) {
+      if (user.roleName !== "Caterer" || !catererId) {
+        return "";
+      }
+
+      let html = "";
+
+      if (user.isApproved) {
+        html += `
+          <button class="small-btn yellow-btn" onclick="changeApproveStatus(${catererId}, false)">
+            Unapprove
+          </button>
+        `;
+      } else {
+        html += `
+          <button class="small-btn green-btn" onclick="changeApproveStatus(${catererId}, true)">
+            Approve
+          </button>
+        `;
+      }
+
+      if (user.isBlocked) {
+        html += `
+          <button class="small-btn green-btn" onclick="changeBlockStatus(${catererId}, false)">
+            Unblock
+          </button>
+        `;
+      } else {
+        html += `
+          <button class="small-btn red-btn" onclick="changeBlockStatus(${catererId}, true)">
+            Block
+          </button>
+        `;
+      }
+
+      return html;
+    }
+
+    async function changeActiveStatus(userId, value) {
+      try {
+        const response = await fetch(API_BASE_URL + "/Users/" + userId + "/active", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            value: value
+          })
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showError(text);
+          return;
+        }
+
+        showSuccess("User account status updated.");
+        await loadUsers();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    async function changeApproveStatus(catererId, value) {
+      try {
+        const response = await fetch(API_BASE_URL + "/Users/caterer/" + catererId + "/approve", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            value: value
+          })
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showError(text);
+          return;
+        }
+
+        showSuccess("Caterer approval status updated.");
+        await loadUsers();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    async function changeBlockStatus(catererId, value) {
+      try {
+        const response = await fetch(API_BASE_URL + "/Users/caterer/" + catererId + "/block", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            value: value
+          })
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showError(text);
+          return;
+        }
+
+        showSuccess("Caterer block status updated.");
+        await loadUsers();
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    function previousPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+      }
+    }
+
+    function nextPage() {
+      const totalPages = Math.ceil(filteredUsers.length / pageSize);
+
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderTable();
+      }
+    }
+
+    function updatePaginationInfo() {
+      const totalPages = Math.ceil(filteredUsers.length / pageSize) || 1;
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const start = filteredUsers.length === 0
+        ? 0
+        : (currentPage - 1) * pageSize + 1;
+
+      const end = Math.min(currentPage * pageSize, filteredUsers.length);
+
+      document.getElementById("paginationInfo").innerText =
+        "Showing " + start + " - " + end + " of " + filteredUsers.length +
+        " | Page " + currentPage + " of " + totalPages;
+    }
+
+    function updateStats() {
+      const customers = allUsers.filter(u => u.roleName === "User").length;
+      const caterers = allUsers.filter(u => u.roleName === "Caterer").length;
+      const approved = allUsers.filter(u => u.roleName === "Caterer" && u.isApproved).length;
+
+      document.getElementById("totalUsers").innerText = allUsers.length;
+      document.getElementById("customerCount").innerText = customers;
+      document.getElementById("catererCount").innerText = caterers;
+      document.getElementById("approvedCount").innerText = approved;
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    function showSuccess(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+
+      setTimeout(function () {
+        successBox.style.display = "none";
+      }, 1600);
+    }
+  </script>
+
+</body>
+</html>

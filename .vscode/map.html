@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Map</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <!-- Leaflet / OpenStreetMap -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    .map-page {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .filter-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border: 1px solid var(--mid-gray);
+      margin-bottom: 22px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+
+    .filter-card label {
+      font-weight: 700;
+      color: var(--panda-black);
+      margin-top: 10px;
+      display: block;
+      font-size: 13px;
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .filter-btn {
+      width: auto;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff2f92, #4a1fd6);
+      color: white;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .location-btn {
+      width: auto;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: var(--bamboo-green);
+      color: white;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .clear-btn {
+      width: auto;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: #f7f7f7;
+      color: var(--panda-black);
+      border: 1px solid var(--mid-gray);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    #map {
+      width: 100%;
+      height: 560px;
+      border-radius: var(--radius);
+      border: 1px solid var(--mid-gray);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .restaurant-card {
+      background: white;
+      border: 1px solid var(--mid-gray);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .restaurant-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--panda-black);
+    }
+
+    .restaurant-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .distance-pill {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .small-btn {
+      padding: 8px 12px;
+      font-size: 12px;
+      width: auto;
+    }
+
+    .empty-box {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #map {
+        height: 430px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="cart.html">🛒 Cart</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">🎍 PandaBites</div>
+
+      <ul class="menu">
+        <li>
+          <a href="dashboard/user.html">
+            <span class="sidebar-icon">📊</span> User Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="menu.html">
+            <span class="sidebar-icon">🍱</span> Browse Menu
+          </a>
+        </li>
+
+        <li>
+          <a href="map.html" class="active">
+            <span class="sidebar-icon">📍</span> Map
+          </a>
+        </li>
+
+        <li>
+          <a href="cart.html">
+            <span class="sidebar-icon">🛒</span> Cart
+          </a>
+        </li>
+
+        <li>
+          <a href="orders.html">
+            <span class="sidebar-icon">📦</span> Orders
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <div class="map-page">
+
+        <div class="page-header">
+          <h1 class="page-title">📍 Nearby Restaurants</h1>
+          <p class="page-subtitle">
+            Discover restaurants by city, district, location, and distance.
+          </p>
+        </div>
+
+        <section class="filter-card">
+          <div class="error-box" id="errorBox"></div>
+          <div class="success-box" id="successBox"></div>
+
+          <div class="filter-grid">
+            <div>
+              <label for="cityInput">City</label>
+              <select id="cityInput" onchange="loadDistricts()">
+                <option value="">All Cities</option>
+                <option value="Ankara" selected>Ankara</option>
+                <option value="İstanbul">İstanbul</option>
+                <option value="İzmir">İzmir</option>
+                <option value="Bursa">Bursa</option>
+                <option value="Eskişehir">Eskişehir</option>
+                <option value="Antalya">Antalya</option>
+                <option value="Konya">Konya</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="districtInput">District</label>
+              <select id="districtInput">
+                <option value="">All Districts</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="distanceFilter">Maximum Distance</label>
+              <select id="distanceFilter" onchange="filterRestaurants()">
+                <option value="All">All Distances</option>
+                <option value="10">Within 10 km</option>
+                <option value="20">Within 20 km</option>
+                <option value="50">Within 50 km</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button class="filter-btn" onclick="filterRestaurants()">
+              Filter Restaurants
+            </button>
+
+            <button class="location-btn" onclick="useMyLocation()">
+              Use My Location
+            </button>
+
+            <button class="clear-btn" onclick="clearLocationFilter()">
+              Clear Location
+            </button>
+          </div>
+        </section>
+
+        <div class="map-layout">
+
+          <section class="card">
+            <h2 class="card-title">🏪 Matching Restaurants</h2>
+
+            <div id="restaurantList">
+              <div class="empty-box">Loading restaurants...</div>
+            </div>
+          </section>
+
+          <section>
+            <div id="map"></div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    const cityDistricts = {
+      "Ankara": ["Çankaya", "Keçiören", "Mamak", "Yenimahalle", "Sincan", "Etimesgut", "Altındağ"],
+      "İstanbul": ["Kadıköy", "Beşiktaş", "Şişli", "Üsküdar", "Bakırköy", "Fatih", "Ataşehir"],
+      "İzmir": ["Konak", "Bornova", "Karşıyaka", "Buca", "Balçova", "Alsancak"],
+      "Bursa": ["Osmangazi", "Nilüfer", "Yıldırım", "Mudanya", "Gemlik"],
+      "Eskişehir": ["Odunpazarı", "Tepebaşı"],
+      "Antalya": ["Muratpaşa", "Konyaaltı", "Kepez", "Lara", "Alanya"],
+      "Konya": ["Selçuklu", "Meram", "Karatay"]
+    };
+
+    let map;
+    let allRestaurants = [];
+    let filteredRestaurants = [];
+    let markers = [];
+    let userMarker = null;
+
+    let userLocation = null;
+
+    let lastSearchCenter = {
+      lat: 39.9208,
+      lon: 32.8541
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      initMap();
+      loadDistricts();
+      loadRestaurants();
+    });
+
+    function loadDistricts() {
+      const city = document.getElementById("cityInput").value;
+      const districtInput = document.getElementById("districtInput");
+
+      districtInput.innerHTML = `<option value="">All Districts</option>`;
+
+      if (!city || !cityDistricts[city]) {
+        return;
+      }
+
+      cityDistricts[city].forEach(function (district) {
+        const option = document.createElement("option");
+        option.value = district;
+        option.textContent = district;
+
+        if (city === "Ankara" && district === "Sincan") {
+          option.selected = true;
+        }
+
+        districtInput.appendChild(option);
+      });
+    }
+
+    function initMap() {
+      map = L.map("map").setView([39.9208, 32.8541], 11);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+    }
+
+    async function loadRestaurants() {
+      const list = document.getElementById("restaurantList");
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Map/caterers");
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          list.innerHTML = `<div class="empty-box">${errorText}</div>`;
+          return;
+        }
+
+        allRestaurants = await response.json();
+        prepareRestaurantDistances();
+
+        filteredRestaurants = allRestaurants;
+
+        renderRestaurants(filteredRestaurants);
+        addMarkers(filteredRestaurants);
+        updateStats();
+
+      } catch (error) {
+        console.error(error);
+        list.innerHTML = `
+          <div class="empty-box">
+            Could not connect to backend. Make sure backend is running on http://localhost:5252
+          </div>
+        `;
+      }
+    }
+
+    async function filterRestaurants() {
+      const city = document.getElementById("cityInput").value.trim().toLowerCase();
+      const district = document.getElementById("districtInput").value.trim().toLowerCase();
+      const distanceValue = document.getElementById("distanceFilter").value;
+
+      if (city === "") {
+        showError("Please select a city.");
+        return;
+      }
+
+      const center = await geocodeLocation(city, district);
+
+      if (center) {
+        lastSearchCenter = center;
+
+        if (!userLocation) {
+          map.setView([center.lat, center.lon], 12);
+        }
+      }
+
+      prepareRestaurantDistances();
+
+      filteredRestaurants = allRestaurants.filter(function (restaurant) {
+        const address = `
+          ${restaurant.restaurantAddress || ""}
+          ${restaurant.restaurantName || ""}
+          ${restaurant.ownerName || ""}
+        `.toLowerCase();
+
+        const matchesCity = city === "" || address.includes(city);
+        const matchesDistrict = district === "" || address.includes(district);
+
+        let matchesDistance = true;
+
+        if (distanceValue !== "All") {
+          const maxDistance = Number(distanceValue);
+
+          if (userLocation) {
+            matchesDistance =
+              restaurant.distanceKm !== null &&
+              restaurant.distanceKm <= maxDistance;
+          } else {
+            matchesDistance = true;
+          }
+        }
+
+        return matchesCity && matchesDistrict && matchesDistance;
+      });
+
+      renderRestaurants(filteredRestaurants);
+      addMarkers(filteredRestaurants);
+      updateStats();
+
+      if (filteredRestaurants.length === 0) {
+        showError("No restaurants found for this filter.");
+      } else {
+        showSuccess(filteredRestaurants.length + " restaurant(s) found.");
+      }
+    }
+
+    async function geocodeLocation(city, district) {
+      try {
+        let query = city + ", Türkiye";
+
+        if (district) {
+          query = district + ", " + city + ", Türkiye";
+        }
+
+        const response = await fetch(
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+          encodeURIComponent(query)
+        );
+
+        const data = await response.json();
+
+        if (data.length > 0) {
+          return {
+            lat: Number(data[0].lat),
+            lon: Number(data[0].lon)
+          };
+        }
+
+        return null;
+
+      } catch (error) {
+        console.error(error);
+        return null;
+      }
+    }
+
+    function useMyLocation() {
+      if (!navigator.geolocation) {
+        showError("Geolocation is not supported by this browser.");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          userLocation = {
+            lat: position.coords.latitude,
+            lon: position.coords.longitude
+          };
+
+          if (userMarker) {
+            userMarker.remove();
+          }
+
+          userMarker = L.marker([userLocation.lat, userLocation.lon])
+            .addTo(map)
+            .bindPopup("<strong>Your Location</strong>")
+            .openPopup();
+
+          map.setView([userLocation.lat, userLocation.lon], 13);
+
+          prepareRestaurantDistances();
+          filterRestaurants();
+
+          showSuccess("Your location is active. Distance filtering can now be used.");
+        },
+        function () {
+          showError("Location permission denied or unavailable.");
+        }
+      );
+    }
+
+    function clearLocationFilter() {
+      userLocation = null;
+
+      document.getElementById("distanceFilter").value = "All";
+
+      if (userMarker) {
+        userMarker.remove();
+        userMarker = null;
+      }
+
+      prepareRestaurantDistances();
+      filterRestaurants();
+
+      showSuccess("Location filter cleared.");
+    }
+
+    function prepareRestaurantDistances() {
+      allRestaurants.forEach(function (restaurant) {
+        const lat = Number(
+          restaurant.latitude ||
+          restaurant.Latitude ||
+          restaurant.lat ||
+          restaurant.Lat
+        );
+
+        const lon = Number(
+          restaurant.longitude ||
+          restaurant.Longitude ||
+          restaurant.lng ||
+          restaurant.Lng
+        );
+
+        if (userLocation && lat && lon) {
+          restaurant.distanceKm = calculateDistanceKm(
+            userLocation.lat,
+            userLocation.lon,
+            lat,
+            lon
+          );
+        } else {
+          restaurant.distanceKm = null;
+        }
+      });
+
+      allRestaurants.sort(function (a, b) {
+        if (a.distanceKm === null && b.distanceKm === null) {
+          return 0;
+        }
+
+        if (a.distanceKm === null) {
+          return 1;
+        }
+
+        if (b.distanceKm === null) {
+          return -1;
+        }
+
+        return a.distanceKm - b.distanceKm;
+      });
+    }
+
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      const earthRadiusKm = 6371;
+
+      const dLat = degreesToRadians(lat2 - lat1);
+      const dLon = degreesToRadians(lon2 - lon1);
+
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(degreesToRadians(lat1)) *
+        Math.cos(degreesToRadians(lat2)) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+      return earthRadiusKm * c;
+    }
+
+    function degreesToRadians(degrees) {
+      return degrees * (Math.PI / 180);
+    }
+
+    function renderRestaurants(restaurants) {
+      const list = document.getElementById("restaurantList");
+
+      if (!restaurants || restaurants.length === 0) {
+        list.innerHTML = `
+          <div class="empty-box">
+            No restaurants found. Try another city, district, or distance.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = "";
+
+      restaurants.forEach(function (restaurant) {
+        const card = document.createElement("div");
+        card.className = "restaurant-card";
+
+        const distanceText = restaurant.distanceKm !== null
+          ? restaurant.distanceKm.toFixed(2) + " km away"
+          : "Distance unavailable";
+
+        card.innerHTML = `
+          <h3>${restaurant.restaurantName}</h3>
+
+          <span class="distance-pill">
+            ${distanceText}
+          </span>
+
+          <p>
+            Address: ${restaurant.restaurantAddress || "-"}<br />
+            Phone: ${restaurant.businessPhone || "-"}<br />
+            Owner: ${restaurant.ownerName || "-"}
+          </p>
+
+          <button class="small-btn" onclick="focusRestaurant(${restaurant.id})">
+            Show on Map
+          </button>
+        `;
+
+        list.appendChild(card);
+      });
+    }
+
+    function addMarkers(restaurants) {
+      clearMarkers();
+
+      restaurants.forEach(function (restaurant, index) {
+        let lat = Number(
+          restaurant.latitude ||
+          restaurant.Latitude ||
+          restaurant.lat ||
+          restaurant.Lat
+        );
+
+        let lon = Number(
+          restaurant.longitude ||
+          restaurant.Longitude ||
+          restaurant.lng ||
+          restaurant.Lng
+        );
+
+        if (!lat || !lon) {
+          lat = lastSearchCenter.lat + (index * 0.003);
+          lon = lastSearchCenter.lon + (index * 0.003);
+        }
+
+        const distanceText = restaurant.distanceKm !== null
+          ? "<br />Distance: " + restaurant.distanceKm.toFixed(2) + " km"
+          : "";
+
+        const marker = L.marker([lat, lon])
+          .addTo(map)
+          .bindPopup(`
+            <strong>${restaurant.restaurantName}</strong><br />
+            ${restaurant.restaurantAddress || ""}<br />
+            ${restaurant.businessPhone || ""}
+            ${distanceText}
+          `);
+
+        marker.restaurantId = restaurant.id;
+        markers.push(marker);
+      });
+
+      if (markers.length > 0) {
+        const group = L.featureGroup(markers);
+
+        if (userMarker) {
+          group.addLayer(userMarker);
+        }
+
+        map.fitBounds(group.getBounds().pad(0.2));
+      }
+    }
+
+    function clearMarkers() {
+      markers.forEach(function (marker) {
+        marker.remove();
+      });
+
+      markers = [];
+    }
+
+    function focusRestaurant(id) {
+      const marker = markers.find(function (m) {
+        return m.restaurantId === id;
+      });
+
+      if (!marker) {
+        showError("Marker not found.");
+        return;
+      }
+
+      map.setView(marker.getLatLng(), 15);
+      marker.openPopup();
+    }
+
+    function updateStats() {
+      // Top statistic cards were removed from this page.
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    function showSuccess(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+
+      setTimeout(function () {
+        successBox.style.display = "none";
+      }, 1800);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Register</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    
+      body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(123, 182, 97, 0.25), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.12), transparent 25%),
+    var(--panda-black);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+    
+
+    .register-page {
+       width: 100%;
+  max-width: 1080px;
+  min-height: 620px;
+  background: var(--panda-white);
+  border-radius: 24px;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+  margin: 24px 0;
+    }
+
+    .register-left {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 213, 107, 0.22), transparent 28%),
+    radial-gradient(circle at 80% 75%, rgba(111, 175, 84, 0.28), transparent 30%),
+    linear-gradient(145deg, #111, #2a2a2a);
+  color: var(--panda-white);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.register-left::after {
+  content: "🍜 🥢 🍱";
+  position: absolute;
+  right: -20px;
+  bottom: 24px;
+  font-size: 58px;
+  opacity: 0.13;
+  transform: rotate(-10deg);
+}
+
+    .register-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .register-panda {
+      font-size: 42px;
+    }
+
+    .register-slogan h1 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .register-slogan p {
+      color: #d8d8d8;
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 360px;
+    }
+
+    .brand-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tags span {
+      background: rgba(123, 182, 97, 0.18);
+      border: 1px solid rgba(123, 182, 97, 0.45);
+      color: #dff5d7;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .register-right {
+      padding: 42px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .register-title {
+      margin-bottom: 24px;
+    }
+
+    .register-title h2 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .register-title p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #333;
+    }
+
+    .role-info {
+      background: #f4f9f1;
+      border-left: 4px solid var(--bamboo-green);
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: #4f7d42;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .caterer-fields {
+      display: none;
+      grid-column: 1 / -1;
+      background: #f7f7f7;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--mid-gray);
+      margin-bottom: 14px;
+    }
+
+    .caterer-fields h3 {
+      font-size: 15px;
+      color: var(--bamboo-dark);
+      margin-bottom: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: #555;
+      line-height: 1.5;
+      margin: 12px 0 18px;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .login-text {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 18px;
+    }
+
+    .login-text a {
+      color: var(--bamboo-dark);
+      font-weight: 700;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      color: #777;
+      font-size: 13px;
+      font-weight: 600;
+      justify-content: center;
+    }
+
+    .back-home:hover {
+      color: var(--bamboo-dark);
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .register-page {
+        grid-template-columns: 1fr;
+      }
+
+      .register-left {
+        min-height: 280px;
+        padding: 32px;
+      }
+
+      .register-right {
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .register-left,
+      .register-right {
+        padding: 24px;
+      }
+
+      .register-slogan h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="register-page">
+
+    <!-- LEFT SIDE -->
+    <section class="register-left">
+
+      <div class="register-brand">
+        <span class="register-panda">🐼</span>
+        <span>PandaBites</span>
+      </div>
+
+      <div class="register-slogan">
+        <h1>Join the bamboo food family.</h1>
+        <p>
+          Create an account as a customer or caterer.
+          Browse nearby restaurants, manage meals, and enjoy PandaBites.
+        </p>
+      </div>
+
+      <div class="brand-tags">
+        <span>🍱 Food Orders</span>
+        <span>👨‍🍳 Caterer Panel</span>
+        <span>📍 Nearby Restaurants</span>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="register-right">
+
+      <div class="register-title">
+        <h2>Create Account</h2>
+        <p>Register to start using PandaBites.</p>
+      </div>
+
+
+      <div class="error-box" id="errorBox"></div>
+      <div class="success-box" id="successBox"></div>
+
+      <form onsubmit="registerUser(event)">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              placeholder="Sena"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              placeholder="Simsek"
+              required
+            />
+          </div>
+
+          <div class="form-group full">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="example@mail.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm password"
+              required
+            />
+          </div>
+
+          <div class="form-group full">
+            <label for="role">Register As</label>
+            <select id="role" onchange="toggleCatererFields()" required>
+              <option value="">Select role</option>
+              <option value="User">User</option>
+              <option value="Caterer">Caterer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="city">City</label>
+            <input
+              type="text"
+              id="city"
+              placeholder="Ankara"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address / District</label>
+            <input
+              type="text"
+              id="address"
+              placeholder="Kizilay"
+              required
+            />
+          </div>
+
+          <!-- CATERER ONLY FIELDS -->
+          <div class="caterer-fields" id="catererFields">
+            <h3>👨‍🍳 Caterer Information</h3>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="restaurantName">Restaurant Name</label>
+                <input
+                  type="text"
+                  id="restaurantName"
+                  placeholder="Panda Kitchen"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="businessPhone">Business Phone</label>
+                <input
+                  type="tel"
+                  id="businessPhone"
+                  placeholder="+90 555 000 00 00"
+                />
+              </div>
+
+              <div class="form-group full">
+                <label for="restaurantAddress">Restaurant Address</label>
+                <input
+                  type="text"
+                  id="restaurantAddress"
+                  placeholder="Restaurant full address"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="latitude">Latitude</label>
+                <input
+                  type="number"
+                  step="any"
+                  id="latitude"
+                  placeholder="39.9208"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="longitude">Longitude</label>
+                <input
+                  type="number"
+                  step="any"
+                  id="longitude"
+                  placeholder="32.8541"
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" required />
+          <span>
+            I agree that PandaBites may use my location information for nearby restaurant filtering.
+          </span>
+        </label>
+
+        <button type="submit" class="register-btn" id="registerBtn">
+          Create Account
+        </button>
+
+      </form>
+
+      <p class="login-text">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+
+      <a href="index.html" class="back-home">← Back to Home</a>
+
+    </section>
+
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      successBox.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+
+    function showSuccess(message) {
+      const errorBox = document.getElementById("errorBox");
+      const successBox = document.getElementById("successBox");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+      successBox.innerText = message;
+    }
+
+    function toggleCatererFields() {
+      const role = document.getElementById("role").value;
+      const catererFields = document.getElementById("catererFields");
+
+      const restaurantName = document.getElementById("restaurantName");
+      const businessPhone = document.getElementById("businessPhone");
+      const restaurantAddress = document.getElementById("restaurantAddress");
+      const latitude = document.getElementById("latitude");
+      const longitude = document.getElementById("longitude");
+
+      if (role === "Caterer") {
+        catererFields.style.display = "block";
+
+        restaurantName.required = true;
+        businessPhone.required = true;
+        restaurantAddress.required = true;
+        latitude.required = true;
+        longitude.required = true;
+      } else {
+        catererFields.style.display = "none";
+
+        restaurantName.required = false;
+        businessPhone.required = false;
+        restaurantAddress.required = false;
+        latitude.required = false;
+        longitude.required = false;
+      }
+    }
+
+    async function registerUser(event) {
+      event.preventDefault();
+
+      const registerBtn = document.getElementById("registerBtn");
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const roleName = document.getElementById("role").value;
+
+      if (password !== confirmPassword) {
+        showError("Passwords do not match.");
+        return;
+      }
+
+      const latitudeValue = document.getElementById("latitude").value;
+      const longitudeValue = document.getElementById("longitude").value;
+
+      const registerData = {
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: password,
+        city: document.getElementById("city").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        roleName: roleName,
+        restaurantName: roleName === "Caterer" ? document.getElementById("restaurantName").value.trim() : null,
+        businessPhone: roleName === "Caterer" ? document.getElementById("businessPhone").value.trim() : null,
+        restaurantAddress: roleName === "Caterer" ? document.getElementById("restaurantAddress").value.trim() : null,
+        latitude: roleName === "Caterer" ? parseFloat(latitudeValue) : null,
+        longitude: roleName === "Caterer" ? parseFloat(longitudeValue) : null
+      };
+
+      registerBtn.disabled = true;
+      registerBtn.innerText = "Creating account...";
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Auth/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(registerData)
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          showError(errorText || "Registration failed.");
+          return;
+        }
+
+        showSuccess("Registration successful. Redirecting to login...");
+
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 900);
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend. Make sure the backend is running on http://localhost:5252");
+      } finally {
+        registerBtn.disabled = false;
+        registerBtn.innerText = "Create Account";
+      }
+    }
+  </script>
+
+</body>
+</html>

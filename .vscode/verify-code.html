@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Verify Code</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    .auth-wrapper {
+      min-height: calc(100vh - 140px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--mid-gray);
+      padding: 28px;
+    }
+
+    .auth-card h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: var(--panda-black);
+    }
+
+    .auth-card p {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .code-input {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 7px;
+      font-weight: 700;
+    }
+
+    .message-box {
+      display: none;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+    }
+
+    .success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #4caf50;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">🐼 PandaBites</div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h1>📧 Email Verification</h1>
+
+      <p id="emailText">
+        Enter the 6-digit verification code sent to your email.
+      </p>
+
+      <div class="message-box" id="messageBox"></div>
+
+      <form onsubmit="verifyCode(event)">
+        <label for="code">Verification Code</label>
+        <input
+          type="text"
+          id="code"
+          class="code-input"
+          maxlength="6"
+          placeholder="000000"
+          required
+        />
+
+        <button type="submit" id="verifyBtn">
+          Verify & Login
+        </button>
+      </form>
+
+      <a class="back-link" href="login.html">
+        Back to Login
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const userId = localStorage.getItem("pending2FAUserId");
+      const email = localStorage.getItem("pending2FAEmail");
+
+      if (!userId) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (email) {
+        document.getElementById("emailText").innerText =
+          "Enter the 6-digit verification code sent to " + email + ".";
+      }
+    });
+
+    async function verifyCode(event) {
+      event.preventDefault();
+
+      const userId = localStorage.getItem("pending2FAUserId");
+      const code = document.getElementById("code").value.trim();
+
+      const verifyBtn = document.getElementById("verifyBtn");
+      verifyBtn.disabled = true;
+      verifyBtn.innerText = "Verifying...";
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Auth/login-2fa-verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            userId: parseInt(userId),
+            code: code
+          })
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+          showMessage(text, "error");
+          return;
+        }
+
+        const data = JSON.parse(text);
+
+        const currentUser = {
+          userId: data.userId,
+          fullName: data.fullName,
+          email: data.email,
+          roleName: data.roleName,
+          catererId: data.catererId
+        };
+
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+        localStorage.removeItem("pending2FAUserId");
+        localStorage.removeItem("pending2FAEmail");
+
+        showMessage("Login successful. Redirecting...", "success");
+
+        setTimeout(function () {
+          if (data.roleName === "User") {
+            window.location.href = "dashboard/user.html";
+          } else if (data.roleName === "Caterer") {
+            window.location.href = "dashboard/caterer.html";
+          } else if (data.roleName === "Admin") {
+            window.location.href = "dashboard/admin.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        }, 800);
+
+      } catch (error) {
+        console.error(error);
+        showMessage("Could not connect to backend.", "error");
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.innerText = "Verify & Login";
+      }
+    }
+
+    function showMessage(message, type) {
+      const box = document.getElementById("messageBox");
+
+      box.style.display = "block";
+      box.className = "message-box " + type;
+      box.innerText = message;
+    }
+  </script>
+
+</body>
+</html>

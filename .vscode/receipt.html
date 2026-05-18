@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PandaBites 🐼 | Receipt</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="public/css/styles.css" />
+
+  <style>
+    .receipt-page {
+      max-width: 1100px;
+      margin: 34px auto;
+      padding: 0 22px;
+    }
+
+    .receipt-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .receipt-header {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 213, 107, 0.28), transparent 120px),
+        radial-gradient(circle at 92% 15%, rgba(255, 183, 197, 0.25), transparent 130px),
+        linear-gradient(135deg, #111, #2a2a2a);
+      color: white;
+      padding: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-header h1 {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .receipt-header p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .receipt-id-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 16px 20px;
+      text-align: right;
+      min-width: 210px;
+    }
+
+    .receipt-id-box span {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 700;
+    }
+
+    .receipt-id-box strong {
+      font-size: 26px;
+      color: var(--noodle-yellow);
+    }
+
+    .receipt-body {
+      padding: 34px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .info-box {
+      background: #f7f7f7;
+      border-radius: 28px;
+      padding: 22px;
+    }
+
+    .info-box h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      font-weight: 900;
+      color: var(--panda-black);
+    }
+
+    .info-box p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .info-box strong {
+      color: var(--panda-black);
+    }
+
+    .items-table-wrap {
+      overflow-x: auto;
+      border-radius: 24px;
+      border: 1px solid var(--mid-gray);
+      margin-top: 18px;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: white;
+    }
+
+    .receipt-table thead {
+      background: #f4f9f1;
+      color: var(--bamboo-dark);
+    }
+
+    .receipt-table th {
+      text-align: left;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 900;
+      border-bottom: 1px solid var(--mid-gray);
+    }
+
+    .receipt-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--mid-gray);
+      font-size: 14px;
+      color: #444;
+      vertical-align: top;
+    }
+
+    .receipt-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-weight: 900;
+      color: var(--panda-black);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .item-options {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .total-area {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 28px;
+    }
+
+    .total-box {
+      background: #eef8e9;
+      color: var(--bamboo-dark);
+      border-radius: 24px;
+      padding: 20px 26px;
+      min-width: 280px;
+      text-align: right;
+      font-weight: 900;
+      font-size: 26px;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .receipt-btn {
+      width: auto;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--bamboo-green), var(--bamboo-dark));
+      color: white;
+      transition: 0.25s ease;
+    }
+
+    .receipt-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .receipt-btn.secondary {
+      background: white;
+      color: var(--panda-black);
+      border: 1px solid var(--mid-gray);
+    }
+
+    .receipt-btn.pink {
+      background: linear-gradient(135deg, var(--sakura-pink), var(--sakura-dark));
+      color: white;
+    }
+
+    .error-box {
+      display: none;
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #e53935;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .loading-box {
+      padding: 22px;
+      background: #f7f7f7;
+      border-radius: var(--radius);
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    @media print {
+      .navbar,
+      .footer,
+      .action-row {
+        display: none !important;
+      }
+
+      body {
+        background: white !important;
+      }
+
+      .receipt-page {
+        margin: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .receipt-card {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+      }
+
+      .receipt-header {
+        background: #111 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .receipt-header {
+        flex-direction: column;
+      }
+
+      .receipt-id-box {
+        text-align: left;
+      }
+
+      .action-row {
+        justify-content: stretch;
+      }
+
+      .receipt-btn {
+        width: 100%;
+      }
+
+      .total-area {
+        justify-content: stretch;
+      }
+
+      .total-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      🐼 Panda<span>Bites</span>
+    </div>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="menu.html">🍜 Menu</a></li>
+      <li><a href="map.html">📍 Nearby</a></li>
+      <li><a href="cart.html">🛒 Cart</a></li>
+      <li><a href="orders.html" class="active">📦 Orders</a></li>
+    </ul>
+  </nav>
+
+  <main class="receipt-page">
+
+    <div class="error-box" id="errorBox"></div>
+    <div class="loading-box" id="loadingBox">Loading receipt...</div>
+
+    <section class="receipt-card" id="receiptCard" style="display: none;">
+
+      <div class="receipt-header">
+        <div>
+          <h1>🐼 PandaBites Receipt</h1>
+          <p>
+            Thank you for your PandaBites order. This receipt includes your order,
+            caterer, item, payment summary, and purchase details.
+          </p>
+        </div>
+
+        <div class="receipt-id-box">
+          <span>Order Number</span>
+          <strong id="orderIdText">#0</strong>
+        </div>
+      </div>
+
+      <div class="receipt-body">
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h2>Customer Information</h2>
+            <p>
+              <strong>Name:</strong> <span id="customerName">-</span><br />
+              <strong>Email:</strong> <span id="customerEmail">-</span>
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>Caterer Information</h2>
+            <p>
+              <strong>Restaurant:</strong> <span id="restaurantName">-</span><br />
+              <strong>Address:</strong> <span id="restaurantAddress">-</span><br />
+              <strong>Phone:</strong> <span id="businessPhone">-</span>
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>Purchase Information</h2>
+            <p>
+              <strong>Purchase Time:</strong> <span id="purchaseTime">-</span><br />
+              <strong>Status:</strong> <span id="orderStatus">-</span>
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>Summary</h2>
+            <p>
+              <strong>Total Items:</strong> <span id="totalItems">0</span><br />
+              <strong>Total Price:</strong> <span id="summaryTotal">0.00 TL</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="items-table-wrap">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Line Total</th>
+              </tr>
+            </thead>
+
+            <tbody id="itemsBody">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="total-area">
+          <div class="total-box" id="totalPriceText">
+            Total: 0.00 TL
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a href="orders.html" class="receipt-btn secondary">
+            Back to Orders
+          </a>
+
+          <button type="button" class="receipt-btn pink" onclick="downloadAgreementPdf()">
+            Download Agreement PDF
+          </button>
+
+          <button type="button" class="receipt-btn" onclick="downloadReceiptPdf()">
+            Download Receipt PDF
+          </button>
+
+          <button type="button" class="receipt-btn secondary" onclick="window.print()">
+            Print Receipt
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>🐼 PandaBites &copy; 2026</span>
+      <span>·</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span>·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5252/api";
+
+    let currentOrderId = null;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      currentOrderId = params.get("orderId");
+
+      if (!currentOrderId) {
+        showError("Order ID not found.");
+        return;
+      }
+
+      loadReceipt();
+    });
+
+    function formatMoney(value) {
+      return Number(value || 0).toFixed(2) + " TL";
+    }
+
+    function formatDate(dateText) {
+      const date = new Date(dateText);
+
+      if (isNaN(date.getTime())) {
+        return dateText || "-";
+      }
+
+      return date.toLocaleString("tr-TR");
+    }
+
+    async function loadReceipt() {
+      const loadingBox = document.getElementById("loadingBox");
+      const receiptCard = document.getElementById("receiptCard");
+
+      try {
+        const response = await fetch(API_BASE_URL + "/Orders/" + currentOrderId);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          showError(errorText || "Receipt could not be loaded.");
+          return;
+        }
+
+        const order = await response.json();
+
+        renderReceipt(order);
+
+        loadingBox.style.display = "none";
+        receiptCard.style.display = "block";
+
+      } catch (error) {
+        console.error(error);
+        showError("Could not connect to backend.");
+      }
+    }
+
+    function renderReceipt(order) {
+      document.getElementById("orderIdText").innerText = "#" + order.id;
+
+      document.getElementById("customerName").innerText = order.customerName || "-";
+      document.getElementById("customerEmail").innerText = order.customerEmail || "-";
+
+      document.getElementById("restaurantName").innerText = order.restaurantName || "-";
+      document.getElementById("restaurantAddress").innerText = order.restaurantAddress || "-";
+      document.getElementById("businessPhone").innerText = order.businessPhone || "-";
+
+      document.getElementById("purchaseTime").innerText = formatDate(order.orderDate);
+      document.getElementById("orderStatus").innerText = order.status || "-";
+
+      const items = order.items || [];
+      const totalItems = items.reduce(function (sum, item) {
+        return sum + Number(item.quantity || 0);
+      }, 0);
+
+      document.getElementById("totalItems").innerText = totalItems;
+      document.getElementById("summaryTotal").innerText = formatMoney(order.totalPrice);
+      document.getElementById("totalPriceText").innerText = "Total: " + formatMoney(order.totalPrice);
+
+      const itemsBody = document.getElementById("itemsBody");
+      itemsBody.innerHTML = "";
+
+      if (items.length === 0) {
+        itemsBody.innerHTML = `
+          <tr>
+            <td colspan="4">No item details found.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      items.forEach(function (item) {
+        const quantity = Number(item.quantity || 0);
+        const unitPrice = Number(item.unitPrice || 0);
+        const lineTotal = quantity * unitPrice;
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          <td>
+            <span class="item-name">${item.menuItemTitle || "Menu Item"}</span>
+            <span class="item-options">${item.selectedOptionsText || "No options"}</span>
+          </td>
+          <td>${quantity}</td>
+          <td>${formatMoney(unitPrice)}</td>
+          <td>${formatMoney(lineTotal)}</td>
+        `;
+
+        itemsBody.appendChild(tr);
+      });
+    }
+
+    function downloadAgreementPdf() {
+      if (!currentOrderId) {
+        alert("Order ID not found.");
+        return;
+      }
+
+      const url = API_BASE_URL + "/Orders/" + currentOrderId + "/agreement-pdf";
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "PandaBites_Agreement_Order_" + currentOrderId + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function downloadReceiptPdf() {
+      if (!currentOrderId) {
+        alert("Order ID not found.");
+        return;
+      }
+
+      const url = API_BASE_URL + "/Orders/" + currentOrderId + "/receipt-pdf";
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "PandaBites_Receipt_Order_" + currentOrderId + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      const loadingBox = document.getElementById("loadingBox");
+      const receiptCard = document.getElementById("receiptCard");
+
+      loadingBox.style.display = "none";
+      receiptCard.style.display = "none";
+
+      errorBox.style.display = "block";
+      errorBox.innerText = message;
+    }
+  </script>
+
+</body>
+</html>
